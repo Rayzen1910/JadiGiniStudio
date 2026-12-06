@@ -115,8 +115,9 @@ export function EngineSettingsModal({
 
         {serverHasKey === false && draftMode === 'gemini' && (
           <p className="font-body text-body-md text-on-error-container bg-error-container border border-error/30 rounded-DEFAULT px-3 py-2">
-            Secrets server belum memiliki <span className="font-mono text-mono-sm">GEMINI_API_KEY</span>. Atur di panel{' '}
-            <strong>Settings &gt; Secrets</strong> untuk menjalankan Gemini AI Live.
+            Secrets server belum memiliki <span className="font-mono text-mono-sm">GEMINI_API_KEY</span> atau{' '}
+            <span className="font-mono text-mono-sm">APINEX_API_KEY</span>. Atur di panel{' '}
+            <strong>Environment Variables / Secrets</strong> untuk menjalankan AI Live.
           </p>
         )}
 

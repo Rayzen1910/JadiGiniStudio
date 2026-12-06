@@ -1,3 +1,5 @@
+import { resolveAiCredentials } from './_aiClient.ts';
+
 interface ApiRequest {
   method?: string;
 }
@@ -8,9 +10,11 @@ interface ApiResponse {
 }
 
 export function handleHealth(_req: ApiRequest, res: ApiResponse) {
+  const creds = resolveAiCredentials();
   res.status(200).json({
     ok: true,
-    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0),
+    hasGeminiKey: Boolean(creds),
+    provider: creds?.provider ?? null,
   });
 }
 

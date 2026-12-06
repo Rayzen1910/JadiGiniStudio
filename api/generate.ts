@@ -1,4 +1,5 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { ApinexHttpError, callApinexChat, resolveAiCredentials } from './_aiClient.ts';
 
 interface ApiRequest {
   method?: string;
@@ -64,11 +65,11 @@ export async function handleGenerate(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  const creds = resolveAiCredentials();
+  if (!creds) {
     res.status(503).json({
       error:
-        'GEMINI_API_KEY belum dikonfigurasi pada Environment Variables server. Tambahkan key di Settings > Environment Variables atau gunakan Mode Instan.',
+        'API key belum dikonfigurasi pada Environment Variables server (isi GEMINI_API_KEY atau APINEX_API_KEY di Settings > Environment Variables).',
     });
     return;
   }
@@ -136,84 +137,124 @@ ATURAN KUALITAS NASKAH (WAJIB DIPATUHI 100%):
 9. Balas sesuai skema JSON yang ditentukan.`;
 
   try {
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
+    let rawText = '';
+    let resolvedModelUsed = chosenModel;
 
-    const response = await ai.models.generateContent({
-      model: chosenModel,
-      contents: prompt,
-      config: {
+    if (creds.provider === 'apinex') {
+      const apinexPrompt = `${prompt}
+
+Balas HANYA dalam JSON valid (tanpa markdown atau teks tambahan) dengan struktur persis berikut:
+{
+  "title": "string",
+  "series": "WHAT IF? | KENAPA? | CARA KERJA | AWAL MULA",
+  "scenes": [
+    {
+      "label": "string",
+      "voText": "string",
+      "voTagPrefix": "<gasp> | <pause> | <chuckle> | ",
+      "visual": "string",
+      "animasi": "string",
+      "teksLayar": "string",
+      "sfx": "string"
+    }
+  ],
+  "assetsVisual": ["string"],
+  "assetsSfx": ["string"],
+  "accuracyNote": "string"
+}`;
+      const apinexRes = await callApinexChat({
+        apiKey: creds.apiKey,
         systemInstruction:
-          'Kamu adalah penulis naskah video edukasi singkat berbahasa Indonesia yang sangat akurat, nyambung, santai, dan patuh pada target jumlah kata/durasi serta aturan anti-"nahh".',
-        thinkingConfig: {
-          thinkingLevel: ThinkingLevel.LOW,
-        },
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            title: { type: Type.STRING, description: 'Judul video singkat yang menarik sesuai topik' },
-            series: {
-              type: Type.STRING,
-              description: 'Salah satu dari: WHAT IF?, KENAPA?, CARA KERJA, AWAL MULA',
-            },
-            scenes: {
-              type: Type.ARRAY,
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  label: { type: Type.STRING },
-                  voText: { type: Type.STRING },
-                  voTagPrefix: {
-                    type: Type.STRING,
-                    description: 'Hanya isi salah satu dari: <gasp>, <pause>, <chuckle>, atau string kosong ""',
-                  },
-                  visual: { type: Type.STRING },
-                  animasi: { type: Type.STRING },
-                  teksLayar: { type: Type.STRING },
-                  sfx: { type: Type.STRING },
-                },
-                required: ['label', 'voText', 'voTagPrefix', 'visual', 'animasi', 'teksLayar', 'sfx'],
-              },
-            },
-            assetsVisual: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-            },
-            assetsSfx: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-            },
-            accuracyNote: { type: Type.STRING },
+          'Kamu adalah penulis naskah video edukasi singkat berbahasa Indonesia yang sangat akurat, nyambung, santai, dan patuh pada target jumlah kata/durasi serta aturan anti-"nahh". Selalu balas hanya dengan JSON valid.',
+        prompt: apinexPrompt,
+        preferredGeminiModel: chosenModel,
+      });
+      rawText = apinexRes.text;
+      resolvedModelUsed = apinexRes.modelUsed;
+    } else {
+      const ai = new GoogleGenAI({
+        apiKey: creds.apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
           },
-          required: ['title', 'series', 'scenes', 'assetsVisual', 'assetsSfx', 'accuracyNote'],
         },
-      },
-    });
+      });
 
-    const rawText = response.text?.trim();
+      const response = await ai.models.generateContent({
+        model: chosenModel,
+        contents: prompt,
+        config: {
+          systemInstruction:
+            'Kamu adalah penulis naskah video edukasi singkat berbahasa Indonesia yang sangat akurat, nyambung, santai, dan patuh pada target jumlah kata/durasi serta aturan anti-"nahh".',
+          thinkingConfig: {
+            thinkingLevel: ThinkingLevel.LOW,
+          },
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING, description: 'Judul video singkat yang menarik sesuai topik' },
+              series: {
+                type: Type.STRING,
+                description: 'Salah satu dari: WHAT IF?, KENAPA?, CARA KERJA, AWAL MULA',
+              },
+              scenes: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    label: { type: Type.STRING },
+                    voText: { type: Type.STRING },
+                    voTagPrefix: {
+                      type: Type.STRING,
+                      description: 'Hanya isi salah satu dari: <gasp>, <pause>, <chuckle>, atau string kosong ""',
+                    },
+                    visual: { type: Type.STRING },
+                    animasi: { type: Type.STRING },
+                    teksLayar: { type: Type.STRING },
+                    sfx: { type: Type.STRING },
+                  },
+                  required: ['label', 'voText', 'voTagPrefix', 'visual', 'animasi', 'teksLayar', 'sfx'],
+                },
+              },
+              assetsVisual: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+              },
+              assetsSfx: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+              },
+              accuracyNote: { type: Type.STRING },
+            },
+            required: ['title', 'series', 'scenes', 'assetsVisual', 'assetsSfx', 'accuracyNote'],
+          },
+        },
+      });
+
+      rawText = response.text?.trim() || '';
+    }
+
     if (!rawText) {
-      res.status(502).json({ error: 'Respon kosong dari Gemini AI.' });
+      res.status(502).json({ error: 'Respon kosong dari AI server.' });
       return;
     }
 
-    const cleanedJson = rawText
+    const stripped = rawText
       .replace(/^```json\s*/i, '')
       .replace(/^```\s*/i, '')
       .replace(/\s*```$/i, '')
       .trim();
+    const objStart = stripped.indexOf('{');
+    const objEnd = stripped.lastIndexOf('}');
+    const cleanedJson = objStart !== -1 && objEnd > objStart ? stripped.slice(objStart, objEnd + 1) : stripped;
 
     let parsed: Record<string, unknown>;
     try {
       parsed = JSON.parse(cleanedJson) as Record<string, unknown>;
     } catch {
-      res.status(502).json({ error: 'Format respons Gemini AI tidak valid JSON. Silakan klik Generate sekali lagi.' });
+      res.status(502).json({ error: 'Format respons AI tidak valid JSON. Silakan klik Generate sekali lagi.' });
       return;
     }
 
@@ -257,23 +298,27 @@ ATURAN KUALITAS NASKAH (WAJIB DIPATUHI 100%):
       hookType: resolvedHookType,
       targetDuration: resolvedDuration,
       generatedBy: 'gemini',
-      modelUsed: chosenModel,
+      modelUsed: resolvedModelUsed,
       scenes: normalizedScenes,
       assetsVisual: Array.isArray(parsed.assetsVisual) ? parsed.assetsVisual : [],
       assetsSfx: Array.isArray(parsed.assetsSfx) ? parsed.assetsSfx : [],
-      accuracyNote: parsed.accuracyNote || 'Dihasilkan oleh Gemini AI Live.',
+      accuracyNote: parsed.accuracyNote || 'Dihasilkan oleh AI Live.',
     });
   } catch (err) {
+    if (err instanceof ApinexHttpError) {
+      res.status(err.status >= 400 && err.status < 600 ? err.status : 500).json({ error: err.message });
+      return;
+    }
     const rawMessage = err instanceof Error ? err.message : 'Terjadi kesalahan saat memanggil Gemini AI.';
     if (/API_KEY_INVALID|PERMISSION_DENIED|403|401/i.test(rawMessage)) {
       res.status(403).json({
-        error: 'GEMINI_API_KEY tidak valid atau belum memiliki izin. Periksa kunci Anda di panel Environment Variables.',
+        error: 'API key tidak valid atau belum memiliki izin. Periksa kunci Anda di panel Environment Variables.',
       });
       return;
     }
     if (/RESOURCE_EXHAUSTED|429/i.test(rawMessage)) {
       res.status(429).json({
-        error: 'Kuota Gemini API terlampaui (429). Coba lagi beberapa saat atau periksa billing API key.',
+        error: 'Kuota API terlampaui (429). Coba lagi beberapa saat atau periksa billing API key.',
       });
       return;
     }

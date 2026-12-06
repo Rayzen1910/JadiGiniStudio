@@ -125,32 +125,111 @@ export function IdeaFormCard({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto custom-scroll">
-                {trendingIdeas.map((item, idx) => (
-                  <button
-                    key={`${item.idea}-${idx}`}
-                    type="button"
-                    onClick={() => onSelectTrendingIdea(item)}
-                    className="w-full text-left rounded-DEFAULT border border-outline/25 bg-surface-container-low hover:border-outline hover:bg-accent/20 p-2.5 flex flex-col gap-1 transition-colors cursor-pointer"
-                  >
-                    <div className="font-title text-title-md text-on-surface leading-snug">{item.idea}</div>
-                    <div className="font-body text-body-md text-on-surface-variant">{item.whyViral}</div>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <span className="px-1.5 py-0.5 rounded-sm bg-primary text-accent font-label text-label-sm">
-                        {item.series}
-                      </span>
-                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-mono text-mono-sm text-on-surface">
-                        {item.durationSeconds} dtk
-                      </span>
-                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
-                        {item.ratio}
-                      </span>
-                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
-                        {item.pacing === 'kilat' ? 'Kilat' : item.pacing === 'deep' ? 'Mendalam' : 'Shorts'}
-                      </span>
+              <div className="flex flex-col gap-2 max-h-96 overflow-y-auto custom-scroll pr-0.5">
+                {trendingIdeas.map((item, idx) => {
+                  const rate = Number.isFinite(item.viralRate) ? item.viralRate : 85;
+                  const rateLabel = rate >= 90 ? 'Sangat Viral' : rate >= 80 ? 'Tinggi' : 'Naik Daun';
+                  return (
+                    <div
+                      key={`${item.idea}-${idx}`}
+                      className="w-full rounded-DEFAULT border border-outline/30 bg-surface-container-low p-2.5 flex flex-col gap-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onSelectTrendingIdea(item)}
+                          className="text-left flex-1 font-title text-title-md text-on-surface hover:text-secondary leading-snug cursor-pointer"
+                        >
+                          {item.idea}
+                        </button>
+                        <div
+                          className="shrink-0 px-2 py-0.5 rounded-sm bg-accent text-on-accent border border-outline flex items-center gap-1"
+                          title={`Estimasi Viral Rate: ${rate}% (${rateLabel})`}
+                        >
+                          <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+                            local_fire_department
+                          </span>
+                          <span className="font-mono text-mono-sm font-bold tabular-nums">{rate}%</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 h-1.5 rounded-sm bg-surface-container overflow-hidden border border-outline/15">
+                          <div
+                            className="h-full bg-secondary transition-all"
+                            style={{ width: `${Math.min(100, Math.max(10, rate))}%` }}
+                          />
+                        </div>
+                        <span className="font-label text-label-sm text-secondary shrink-0">
+                          Viral Rate: {rateLabel}
+                        </span>
+                      </div>
+
+                      <p className="font-body text-body-md text-on-surface-variant">{item.whyViral}</p>
+
+                      {Array.isArray(item.youtubeExamples) && item.youtubeExamples.length > 0 && (
+                        <div className="rounded-sm bg-surface-container border border-outline/20 p-2 flex flex-col gap-1.5">
+                          <span className="font-label text-label-sm text-on-surface flex items-center gap-1">
+                            <span className="material-symbols-outlined text-[14px] text-error" aria-hidden="true">
+                              smart_display
+                            </span>
+                            Contoh Tema Serupa di YouTube:
+                          </span>
+                          {item.youtubeExamples.map((ex, exIdx) => (
+                            <div
+                              key={`${ex.title}-${exIdx}`}
+                              className="flex items-center justify-between gap-2 text-left"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <div className="font-body text-body-md text-on-surface truncate" title={ex.title}>
+                                  {ex.title}
+                                </div>
+                                <div className="font-label text-label-sm text-on-surface-variant truncate">
+                                  {ex.channel}
+                                </div>
+                              </div>
+                              <a
+                                href={ex.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-surface-container-low border border-outline/30 hover:border-outline font-label text-label-sm text-on-surface transition-colors"
+                              >
+                                <span>{ex.isDirectVideo ? 'Tonton' : 'Cari'}</span>
+                                <span className="material-symbols-outlined text-[12px]" aria-hidden="true">
+                                  open_in_new
+                                </span>
+                              </a>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="px-1.5 py-0.5 rounded-sm bg-primary text-accent font-label text-label-sm">
+                            {item.series}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-mono text-mono-sm text-on-surface">
+                            {item.durationSeconds} dtk
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
+                            {item.ratio}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
+                            {item.pacing === 'kilat' ? 'Kilat' : item.pacing === 'deep' ? 'Mendalam' : 'Shorts'}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectTrendingIdea(item)}
+                          className="px-2.5 py-1 rounded-sm bg-primary text-on-primary hover:opacity-90 font-label text-label-sm cursor-pointer transition-opacity"
+                        >
+                          Pakai Topik Ini
+                        </button>
+                      </div>
                     </div>
-                  </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -292,8 +371,8 @@ export function IdeaFormCard({
 
         {engineMode === 'gemini' && serverHasKey === false && (
           <div className="rounded-md border border-error/40 bg-error-container text-on-error-container px-3 py-2.5 font-body text-body-md">
-            <strong>Gemini AI belum aktif:</strong> tambahkan <span className="font-mono text-mono-sm">GEMINI_API_KEY</span> di panel{' '}
-            <strong>Settings &gt; Secrets</strong> agar naskah ditulis penuh oleh AI sesuai topik.
+            <strong>AI Server belum aktif:</strong> tambahkan <span className="font-mono text-mono-sm">GEMINI_API_KEY</span> atau{' '}
+            <span className="font-mono text-mono-sm">APINEX_API_KEY</span> di panel <strong>Environment Variables / Secrets</strong>.
           </div>
         )}
 

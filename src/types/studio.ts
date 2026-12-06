@@ -78,9 +78,18 @@ export interface UploadedSkillBundle {
   totalChars: number;
 }
 
+export interface TrendingYoutubeExample {
+  title: string;
+  channel: string;
+  url: string;
+  isDirectVideo?: boolean;
+}
+
 export interface TrendingIdeaSuggestion {
   idea: string;
   whyViral: string;
+  viralRate: number;
+  youtubeExamples: TrendingYoutubeExample[];
   series: SeriesType;
   hookType: HookType;
   ratio: AspectRatio;

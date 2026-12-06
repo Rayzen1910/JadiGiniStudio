@@ -1,4 +1,5 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { ApinexHttpError, callApinexChat, resolveAiCredentials } from './_aiClient.ts';
 
 interface ApiRequest {
   method?: string;
@@ -20,6 +21,32 @@ function clampDuration(val: unknown): number {
   const n = Number(val);
   if (!Number.isFinite(n)) return 45;
   return Math.max(15, Math.min(300, Math.round(n / 5) * 5));
+}
+
+function clampViralRate(val: unknown, fallbackIdx: number): number {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return Math.max(72, 92 - fallbackIdx * 6);
+  return Math.max(40, Math.min(99, Math.round(n)));
+}
+
+function isDirectYoutubeVideoUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtu.be' && parsed.pathname.length > 1) return true;
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      if (parsed.pathname === '/watch' && Boolean(parsed.searchParams.get('v'))) return true;
+      if (parsed.pathname.startsWith('/shorts/') && parsed.pathname.length > 8) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function buildYoutubeSearchUrl(title: string, channel: string): string {
+  const q = `${title} ${channel}`.trim();
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
 }
 
 function extractJsonText(raw: string): string {
@@ -54,11 +81,11 @@ export async function handleTrendingIdeas(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  const creds = resolveAiCredentials();
+  if (!creds) {
     res.status(503).json({
       error:
-        'GEMINI_API_KEY belum dikonfigurasi pada server. Tambahkan key di Settings > Secrets / Environment Variables untuk mencari ide viral real-time.',
+        'API key belum dikonfigurasi pada server (isi GEMINI_API_KEY atau APINEX_API_KEY di Settings > Environment Variables).',
     });
     return;
   }
@@ -110,6 +137,14 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
     {
       "idea": "Judul/topik video spesifik dan menarik dalam bahasa Indonesia",
       "whyViral": "Alasan singkat kenapa topik/sudut ini lagi ramai atau viral sekarang (maks 16 kata)",
+      "viralRate": 91,
+      "youtubeExamples": [
+        {
+          "title": "Contoh judul video bertema serupa yang populer di YouTube",
+          "channel": "Nama channel YouTube kreator yang membahas tema serupa",
+          "url": "URL video YouTube asli jika ditemukan lewat pencarian, atau kosongkan jika tidak yakin"
+        }
+      ],
       "series": "WHAT IF? | KENAPA? | CARA KERJA | AWAL MULA",
       "hookType": "pertanyaan | pernyataan",
       "ratio": "9:16 | 16:9",
@@ -118,81 +153,133 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
       "notes": "2-3 poin fakta kunci atau konteks viral yang wajib masuk ke naskah"
     }
   ]
-}`;
+}
+Catatan penting:
+- "viralRate" adalah estimasi persentase tingkat viralitas saat ini (angka bulat 60–99, buat bervariasi realistis sesuai tren masing-masing topik).
+- "youtubeExamples" berisi 1–2 contoh video YouTube bertema serupa (boleh dari kreator Indonesia seperti Kok Bisa?, Sepulang Sekolah, Ferry Irwandi, Raymond Chin, atau kreator edukasi global seperti Kurzgesagt, Cleo Abram, Veritasium sesuai temanya). Jangan mengarang ID URL watch?v= acak jika tidak menemukannya dari hasil pencarian!`;
 
   try {
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-
-    let response;
+    let rawText = '';
     let usedSearchGrounding = false;
+    let resolvedModelUsed = chosenModel;
+    const groundingYoutubeUrls: string[] = [];
 
-    try {
-      response = await ai.models.generateContent({
-        model: chosenModel,
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'Kamu adalah periset tren konten YouTube Shorts, TikTok, dan Reels berbahasa Indonesia. Selalu gunakan hasil pencarian terbaru agar topik bervariasi sesuai apa yang sedang viral, dan kembalikan hanya JSON valid.',
-          tools: [{ googleSearch: {} }],
-          thinkingConfig: {
-            thinkingLevel: ThinkingLevel.LOW,
+    if (creds.provider === 'apinex') {
+      const apinexRes = await callApinexChat({
+        apiKey: creds.apiKey,
+        systemInstruction:
+          'Kamu adalah periset tren konten YouTube Shorts, TikTok, dan Reels berbahasa Indonesia. Hasilkan ide topik video edukasi/edutainment yang relevan dengan tren viral internet dan media sosial, dengan variasi tema, viralRate, contoh video YouTube serupa, dan durasi berbeda. Selalu balas hanya dengan JSON valid.',
+        prompt,
+        preferredGeminiModel: chosenModel,
+      });
+      rawText = apinexRes.text;
+      resolvedModelUsed = apinexRes.modelUsed;
+    } else {
+      const ai = new GoogleGenAI({
+        apiKey: creds.apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
           },
         },
       });
-      usedSearchGrounding = true;
-    } catch (groundErr) {
-      const groundMsg = groundErr instanceof Error ? groundErr.message : '';
-      if (!/RESOURCE_EXHAUSTED|429|FAILED_PRECONDITION|grounding|search/i.test(groundMsg)) {
-        throw groundErr;
-      }
 
-      response = await ai.models.generateContent({
-        model: chosenModel,
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'Kamu adalah periset tren konten YouTube Shorts, TikTok, dan Reels berbahasa Indonesia. Hasilkan ide topik video edukasi/edutainment yang relevan dengan tren viral internet dan media sosial, dengan variasi tema dan durasi berbeda.',
-          thinkingConfig: {
-            thinkingLevel: ThinkingLevel.LOW,
+      let response;
+
+      try {
+        response = await ai.models.generateContent({
+          model: chosenModel,
+          contents: prompt,
+          config: {
+            systemInstruction:
+              'Kamu adalah periset tren konten YouTube Shorts, TikTok, dan Reels berbahasa Indonesia. Selalu gunakan hasil pencarian terbaru agar topik bervariasi sesuai apa yang sedang viral, dan kembalikan hanya JSON valid.',
+            tools: [{ googleSearch: {} }],
+            thinkingConfig: {
+              thinkingLevel: ThinkingLevel.LOW,
+            },
           },
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              suggestions: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    idea: { type: Type.STRING },
-                    whyViral: { type: Type.STRING },
-                    series: { type: Type.STRING },
-                    hookType: { type: Type.STRING },
-                    ratio: { type: Type.STRING },
-                    pacing: { type: Type.STRING },
-                    durationSeconds: { type: Type.INTEGER },
-                    notes: { type: Type.STRING },
+        });
+        usedSearchGrounding = true;
+      } catch (groundErr) {
+        const groundMsg = groundErr instanceof Error ? groundErr.message : '';
+        if (!/RESOURCE_EXHAUSTED|429|FAILED_PRECONDITION|grounding|search/i.test(groundMsg)) {
+          throw groundErr;
+        }
+
+        response = await ai.models.generateContent({
+          model: chosenModel,
+          contents: prompt,
+          config: {
+            systemInstruction:
+              'Kamu adalah periset tren konten YouTube Shorts, TikTok, dan Reels berbahasa Indonesia. Hasilkan ide topik video edukasi/edutainment yang relevan dengan tren viral internet dan media sosial, dengan variasi tema dan durasi berbeda.',
+            thinkingConfig: {
+              thinkingLevel: ThinkingLevel.LOW,
+            },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                suggestions: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      idea: { type: Type.STRING },
+                      whyViral: { type: Type.STRING },
+                      viralRate: { type: Type.INTEGER },
+                      youtubeExamples: {
+                        type: Type.ARRAY,
+                        items: {
+                          type: Type.OBJECT,
+                          properties: {
+                            title: { type: Type.STRING },
+                            channel: { type: Type.STRING },
+                          },
+                          required: ['title', 'channel'],
+                        },
+                      },
+                      series: { type: Type.STRING },
+                      hookType: { type: Type.STRING },
+                      ratio: { type: Type.STRING },
+                      pacing: { type: Type.STRING },
+                      durationSeconds: { type: Type.INTEGER },
+                      notes: { type: Type.STRING },
+                    },
+                    required: [
+                      'idea',
+                      'whyViral',
+                      'viralRate',
+                      'youtubeExamples',
+                      'series',
+                      'hookType',
+                      'ratio',
+                      'pacing',
+                      'durationSeconds',
+                      'notes',
+                    ],
                   },
-                  required: ['idea', 'whyViral', 'series', 'hookType', 'ratio', 'pacing', 'durationSeconds', 'notes'],
                 },
               },
+              required: ['suggestions'],
             },
-            required: ['suggestions'],
           },
-        },
-      });
+        });
+      }
+
+      rawText = response.text?.trim() || '';
+      const chunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks;
+      if (Array.isArray(chunks)) {
+        for (const ch of chunks) {
+          const uri = ch?.web?.uri;
+          if (typeof uri === 'string' && isDirectYoutubeVideoUrl(uri)) {
+            groundingYoutubeUrls.push(uri);
+          }
+        }
+      }
     }
 
-    const rawText = response.text?.trim();
     if (!rawText) {
-      res.status(502).json({ error: 'Respon kosong dari Gemini saat mencari ide viral.' });
+      res.status(502).json({ error: 'Respon kosong dari AI saat mencari ide viral.' });
       return;
     }
 
@@ -201,7 +288,7 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
     try {
       parsed = JSON.parse(jsonText);
     } catch {
-      res.status(502).json({ error: 'Format rekomendasi ide dari Gemini kurang rapi. Silakan klik cari ulang.' });
+      res.status(502).json({ error: 'Format rekomendasi ide dari AI kurang rapi. Silakan klik cari ulang.' });
       return;
     }
 
@@ -213,12 +300,13 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
 
     const suggestions = rawList
       .slice(0, 3)
-      .map((item) => {
+      .map((item, idx) => {
         const row = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
         const idea = typeof row.idea === 'string' ? row.idea.trim() : '';
         if (!idea) return null;
 
         const durationSeconds = clampDuration(row.durationSeconds);
+        const viralRate = clampViralRate(row.viralRate, idx);
         const series =
           typeof row.series === 'string' && VALID_SERIES.has(row.series.toUpperCase())
             ? row.series.toUpperCase()
@@ -245,12 +333,45 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
         if (durationSeconds <= 30 && pacing === 'deep') pacing = 'kilat';
         if (durationSeconds >= 90 && pacing === 'kilat') pacing = 'deep';
 
+        const rawExamples = Array.isArray(row.youtubeExamples) ? row.youtubeExamples : [];
+        const youtubeExamples = rawExamples
+          .slice(0, 2)
+          .map((ex) => {
+            const exRow = (ex && typeof ex === 'object' ? ex : {}) as Record<string, unknown>;
+            const title = typeof exRow.title === 'string' ? exRow.title.trim() : '';
+            const channel = typeof exRow.channel === 'string' ? exRow.channel.trim() : '';
+            if (!title) return null;
+            const rawUrl = typeof exRow.url === 'string' ? exRow.url.trim() : '';
+            const verifiedDirect =
+              usedSearchGrounding &&
+              isDirectYoutubeVideoUrl(rawUrl) &&
+              (groundingYoutubeUrls.length === 0 || groundingYoutubeUrls.includes(rawUrl));
+            return {
+              title,
+              channel: channel || 'YouTube Edukasi',
+              url: verifiedDirect ? rawUrl : buildYoutubeSearchUrl(title, channel),
+              isDirectVideo: verifiedDirect,
+            };
+          })
+          .filter((x): x is NonNullable<typeof x> => x !== null);
+
+        if (youtubeExamples.length === 0) {
+          youtubeExamples.push({
+            title: idea,
+            channel: 'Cari referensi serupa',
+            url: buildYoutubeSearchUrl(idea, ''),
+            isDirectVideo: false,
+          });
+        }
+
         return {
           idea,
           whyViral:
             typeof row.whyViral === 'string' && row.whyViral.trim()
               ? row.whyViral.trim()
               : 'Topik ramai dibahas di video pendek terbaru.',
+          viralRate,
+          youtubeExamples,
           series,
           hookType,
           ratio,
@@ -262,22 +383,26 @@ Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan st
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
     if (suggestions.length === 0) {
-      res.status(502).json({ error: 'Gemini belum mengembalikan daftar topik viral. Coba klik sekali lagi.' });
+      res.status(502).json({ error: 'AI belum mengembalikan daftar topik viral. Coba klik sekali lagi.' });
       return;
     }
 
-    res.status(200).json({ suggestions, modelUsed: chosenModel, grounded: usedSearchGrounding });
+    res.status(200).json({ suggestions, modelUsed: resolvedModelUsed, grounded: usedSearchGrounding });
   } catch (err) {
-    const rawMessage = err instanceof Error ? err.message : 'Gagal mengambil rekomendasi topik viral dari Gemini.';
+    if (err instanceof ApinexHttpError) {
+      res.status(err.status >= 400 && err.status < 600 ? err.status : 500).json({ error: err.message });
+      return;
+    }
+    const rawMessage = err instanceof Error ? err.message : 'Gagal mengambil rekomendasi topik viral dari AI.';
     if (/API_KEY_INVALID|PERMISSION_DENIED|403|401/i.test(rawMessage)) {
       res.status(403).json({
-        error: 'GEMINI_API_KEY tidak valid atau belum memiliki izin. Periksa kunci Anda di Settings > Secrets.',
+        error: 'API key tidak valid atau belum memiliki izin. Periksa kunci Anda di Environment Variables / Secrets.',
       });
       return;
     }
     if (/RESOURCE_EXHAUSTED|429/i.test(rawMessage)) {
       res.status(429).json({
-        error: 'Kuota Gemini API terlampaui (429). Coba lagi beberapa saat lagi.',
+        error: 'Kuota API terlampaui (429). Coba lagi beberapa saat lagi.',
       });
       return;
     }
