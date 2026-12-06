@@ -16,6 +16,7 @@ import type {
   StudioProject,
   StudioTab,
   StudioWorkflowStage,
+  TrendingIdeaSuggestion,
   UploadedSkillBundle,
   UploadedVoAudio,
 } from './types/studio';
@@ -60,6 +61,10 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
+  const [isFetchingIdeas, setIsFetchingIdeas] = useState(false);
+  const [trendingIdeas, setTrendingIdeas] = useState<TrendingIdeaSuggestion[]>([]);
+  const [trendingError, setTrendingError] = useState<string | null>(null);
+  const seenTrendingRef = useRef<string[]>([]);
 
   const [project, setProject] = useState<StudioProject | null>(null);
   const [workflowStage, setWorkflowStage] = useState<StudioWorkflowStage>('vo_prep');
@@ -325,6 +330,66 @@ export default function App() {
     showToast('File skill dihapus.');
   }, [showToast]);
 
+  const handleFetchTrendingIdeas = useCallback(async () => {
+    setIsFetchingIdeas(true);
+    setTrendingError(null);
+    try {
+      const response = await fetch('/api/trending-ideas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: geminiModel,
+          excludeIdeas: seenTrendingRef.current,
+        }),
+      });
+      const rawBody = await response.text();
+      let data: Record<string, unknown> | null = null;
+      try {
+        data = rawBody ? (JSON.parse(rawBody) as Record<string, unknown>) : null;
+      } catch {
+        data = null;
+      }
+      if (!response.ok) {
+        const errMsg =
+          (data && typeof data.error === 'string' && data.error) ||
+          `Gagal mengambil ide viral (HTTP ${response.status}).`;
+        throw new Error(errMsg);
+      }
+      const list =
+        data && Array.isArray(data.suggestions) ? (data.suggestions as TrendingIdeaSuggestion[]) : [];
+      if (list.length === 0) {
+        throw new Error('Gemini belum mengembalikan ide viral. Coba klik lagi.');
+      }
+      seenTrendingRef.current = [...seenTrendingRef.current, ...list.map((s) => s.idea)].slice(-18);
+      setTrendingIdeas(list);
+      showToast('3 rekomendasi topik viral terbaru dari Gemini siap dipilih!');
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : 'Gagal menghubungi Gemini AI.';
+      setTrendingError(reason);
+      showToast(reason);
+    } finally {
+      setIsFetchingIdeas(false);
+    }
+  }, [geminiModel, showToast]);
+
+  const handleSelectTrendingIdea = useCallback(
+    (item: TrendingIdeaSuggestion) => {
+      setFormValues({
+        idea: item.idea,
+        series: item.series,
+        hookType: item.hookType,
+        ratio: item.ratio,
+        pacing: item.pacing,
+        durationSeconds: item.durationSeconds,
+        notes: item.notes,
+      });
+      setTrendingIdeas([]);
+      setTrendingError(null);
+      showToast(`Topik & setting (${item.durationSeconds} dtk • ${item.series}) otomatis terisi!`);
+    },
+    [showToast]
+  );
+
   return (
     <div className="min-h-screen flex flex-col">
       <StudioHeader engineMode={engineMode} onOpenSettings={() => setSettingsOpen(true)} />
@@ -335,10 +400,19 @@ export default function App() {
             values={formValues}
             includeVoTags={includeVoTags}
             isGenerating={isGenerating}
+            isFetchingIdeas={isFetchingIdeas}
+            trendingIdeas={trendingIdeas}
+            trendingError={trendingError}
             engineMode={engineMode}
             serverHasKey={serverHasKey}
             onChange={(patch) => setFormValues((prev) => ({ ...prev, ...patch }))}
             onToggleVoTags={setIncludeVoTags}
+            onFetchTrendingIdeas={() => void handleFetchTrendingIdeas()}
+            onSelectTrendingIdea={handleSelectTrendingIdea}
+            onDismissTrendingIdeas={() => {
+              setTrendingIdeas([]);
+              setTrendingError(null);
+            }}
             onSubmit={handleSubmit}
           />
           {project && (

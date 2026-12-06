@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { handleHealth } from './api/health.ts';
 import { handleGenerate } from './api/generate.ts';
+import { handleTrendingIdeas } from './api/trending-ideas.ts';
 
 dotenv.config();
 
@@ -22,6 +23,10 @@ async function startServer() {
 
   app.post('/api/generate', (req, res) => {
     void handleGenerate(req, res);
+  });
+
+  app.post('/api/trending-ideas', (req, res) => {
+    void handleTrendingIdeas(req, res);
   });
 
   if (process.env.NODE_ENV !== 'production') {

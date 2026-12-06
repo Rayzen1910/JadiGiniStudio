@@ -12,6 +12,9 @@
   "functions": {
     "api/generate.ts": {
       "maxDuration": 60
+    },
+    "api/trending-ideas.ts": {
+      "maxDuration": 60
     }
   }
 }

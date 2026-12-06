@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import type {
   AspectRatio,
@@ -7,6 +7,7 @@ import type {
   IdeaFormValues,
   PacingType,
   SeriesOption,
+  TrendingIdeaSuggestion,
 } from '../types/studio';
 import { DURATION_PRESETS } from '../utils/studioGenerator';
 
@@ -14,10 +15,16 @@ interface IdeaFormCardProps {
   values: IdeaFormValues;
   includeVoTags: boolean;
   isGenerating: boolean;
+  isFetchingIdeas: boolean;
+  trendingIdeas: TrendingIdeaSuggestion[];
+  trendingError: string | null;
   engineMode: EngineMode;
   serverHasKey: boolean | null;
   onChange: (patch: Partial<IdeaFormValues>) => void;
   onToggleVoTags: (checked: boolean) => void;
+  onFetchTrendingIdeas: () => void;
+  onSelectTrendingIdea: (item: TrendingIdeaSuggestion) => void;
+  onDismissTrendingIdeas: () => void;
   onSubmit: (e: FormEvent) => void;
 }
 
@@ -25,14 +32,25 @@ export function IdeaFormCard({
   values,
   includeVoTags,
   isGenerating,
+  isFetchingIdeas,
+  trendingIdeas,
+  trendingError,
   engineMode,
   serverHasKey,
   onChange,
   onToggleVoTags,
+  onFetchTrendingIdeas,
+  onSelectTrendingIdea,
+  onDismissTrendingIdeas,
   onSubmit,
 }: IdeaFormCardProps) {
   const isPresetDuration = DURATION_PRESETS.some((p) => p.value === values.durationSeconds);
   const [customMode, setCustomMode] = useState(!isPresetDuration);
+
+  useEffect(() => {
+    const matchesPreset = DURATION_PRESETS.some((p) => p.value === values.durationSeconds);
+    setCustomMode(!matchesPreset);
+  }, [values.durationSeconds]);
 
   return (
     <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md sm:p-5">
@@ -46,17 +64,97 @@ export function IdeaFormCard({
       </header>
 
       <form onSubmit={onSubmit} className="flex flex-col gap-gutter-sm">
-        <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-lg text-on-surface">Isi Topik Anda</span>
+        <div className="flex flex-col gap-gutter-xs">
+          <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <label htmlFor="topic-idea-input" className="font-label text-label-lg text-on-surface">
+              Isi Topik Anda
+            </label>
+            <button
+              type="button"
+              onClick={onFetchTrendingIdeas}
+              disabled={isFetchingIdeas || isGenerating}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/40 hover:border-outline hover:bg-accent/30 transition-colors font-label text-label-sm cursor-pointer disabled:opacity-50"
+            >
+              <span className="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">
+                trending_up
+              </span>
+              <span>{isFetchingIdeas ? 'Mencari Ide Viral...' : 'Cari Ide Viral (Gemini)'}</span>
+            </button>
+          </div>
           <textarea
+            id="topic-idea-input"
             rows={2}
             value={values.idea}
             onChange={(e) => onChange({ idea: e.target.value })}
-            placeholder="Isi topik Anda..."
+            placeholder="Isi topik Anda atau klik Cari Ide Viral..."
             className="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
             required
           />
-        </label>
+
+          {trendingError && (
+            <div className="rounded-DEFAULT border border-error/40 bg-error-container text-on-error-container px-3 py-2 font-body text-body-md">
+              {trendingError}
+            </div>
+          )}
+
+          {trendingIdeas.length > 0 && (
+            <div className="rounded-md border-2 border-outline bg-surface-container p-2.5 flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-label text-label-sm text-on-surface flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">
+                    whatshot
+                  </span>
+                  Pilih Ide Viral (setting otomatis terisi):
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={onFetchTrendingIdeas}
+                    disabled={isFetchingIdeas}
+                    className="px-2 py-0.5 rounded-sm bg-surface-container-low border border-outline/30 hover:border-outline font-label text-label-sm text-on-surface cursor-pointer disabled:opacity-50"
+                  >
+                    Acak Lagi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onDismissTrendingIdeas}
+                    className="px-2 py-0.5 rounded-sm bg-surface-container-low border border-outline/30 hover:border-outline font-label text-label-sm text-on-surface-variant cursor-pointer"
+                  >
+                    Tutup
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto custom-scroll">
+                {trendingIdeas.map((item, idx) => (
+                  <button
+                    key={`${item.idea}-${idx}`}
+                    type="button"
+                    onClick={() => onSelectTrendingIdea(item)}
+                    className="w-full text-left rounded-DEFAULT border border-outline/25 bg-surface-container-low hover:border-outline hover:bg-accent/20 p-2.5 flex flex-col gap-1 transition-colors cursor-pointer"
+                  >
+                    <div className="font-title text-title-md text-on-surface leading-snug">{item.idea}</div>
+                    <div className="font-body text-body-md text-on-surface-variant">{item.whyViral}</div>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span className="px-1.5 py-0.5 rounded-sm bg-primary text-accent font-label text-label-sm">
+                        {item.series}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-mono text-mono-sm text-on-surface">
+                        {item.durationSeconds} dtk
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
+                        {item.ratio}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded-sm bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">
+                        {item.pacing === 'kilat' ? 'Kilat' : item.pacing === 'deep' ? 'Mendalam' : 'Shorts'}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
           <label className="flex flex-col gap-gutter-xs">

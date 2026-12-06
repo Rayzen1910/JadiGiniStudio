@@ -78,3 +78,14 @@ export interface UploadedSkillBundle {
   totalChars: number;
 }
 
+export interface TrendingIdeaSuggestion {
+  idea: string;
+  whyViral: string;
+  series: SeriesType;
+  hookType: HookType;
+  ratio: AspectRatio;
+  pacing: PacingType;
+  durationSeconds: number;
+  notes: string;
+}
+
