@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { EngineSettingsModal } from './components/EngineSettingsModal';
-import { GuardrailAndHistory } from './components/GuardrailAndHistory';
 import { IdeaFormCard } from './components/IdeaFormCard';
 import { OutputHeaderCard } from './components/OutputHeaderCard';
 import { OutputTabs } from './components/OutputTabs';
@@ -33,10 +32,6 @@ import {
   buildInstantProject,
   willPromptFitClaudeUrl,
 } from './utils/studioGenerator';
-
-function cloneProject(project: StudioProject): StudioProject {
-  return JSON.parse(JSON.stringify(project)) as StudioProject;
-}
 
 export default function App() {
   const [formValues, setFormValues] = useState<IdeaFormValues>(INITIAL_FORM_VALUES);
@@ -75,7 +70,6 @@ export default function App() {
   const [project, setProject] = useState<StudioProject | null>(null);
   const [workflowStage, setWorkflowStage] = useState<StudioWorkflowStage>('vo_prep');
   const [voAudio, setVoAudio] = useState<UploadedVoAudio | null>(null);
-  const [history, setHistory] = useState<StudioProject[]>([]);
   const [skillBundle, setSkillBundle] = useState<UploadedSkillBundle | null>(() => readSyncSkillBundle());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -218,7 +212,6 @@ export default function App() {
           return null;
         });
         setWorkflowStage('vo_prep');
-        setHistory((prev) => [cloneProject(result), ...prev].slice(0, 12));
         showToast('Naskah VO siap! Buat & upload audio di AI Studio TTS dulu ya.');
         scrollToOutputSection();
       } catch (err) {
@@ -294,17 +287,6 @@ export default function App() {
     }
     setSettingsOpen(false);
     showToast(mode === 'gemini' ? 'Gemini AI Live aktif!' : 'Mode Instan aktif');
-  };
-
-  const handleSelectHistory = (item: StudioProject) => {
-    setProject(cloneProject(item));
-    setVoAudio((prev) => {
-      if (prev?.objectUrl) URL.revokeObjectURL(prev.objectUrl);
-      return null;
-    });
-    setWorkflowStage('vo_prep');
-    showToast('Memuat proyek dari riwayat');
-    scrollToOutputSection();
   };
 
   const handleVoAudioLoaded = useCallback(
@@ -438,16 +420,13 @@ export default function App() {
             onSubmit={handleSubmit}
           />
           {project && (
-            <>
-              <SkillZipCard
-                skillBundle={skillBundle}
-                onSkillLoaded={handleSkillLoaded}
-                onClearSkill={handleClearSkill}
-                onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
-                onError={showToast}
-              />
-              <GuardrailAndHistory history={history} onSelectHistory={handleSelectHistory} />
-            </>
+            <SkillZipCard
+              skillBundle={skillBundle}
+              onSkillLoaded={handleSkillLoaded}
+              onClearSkill={handleClearSkill}
+              onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
+              onError={showToast}
+            />
           )}
         </section>
 
@@ -601,16 +580,13 @@ export default function App() {
                 </div>
               </article>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
-                <SkillZipCard
-                  skillBundle={skillBundle}
-                  onSkillLoaded={handleSkillLoaded}
-                  onClearSkill={handleClearSkill}
-                  onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
-                  onError={showToast}
-                />
-                <GuardrailAndHistory history={history} onSelectHistory={handleSelectHistory} />
-              </div>
+              <SkillZipCard
+                skillBundle={skillBundle}
+                onSkillLoaded={handleSkillLoaded}
+                onClearSkill={handleClearSkill}
+                onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
+                onError={showToast}
+              />
             </div>
           )}
         </section>
