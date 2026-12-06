@@ -98,3 +98,9 @@ export interface TrendingIdeaSuggestion {
   notes: string;
 }
 
+export interface TrendingSearchPrefs {
+  durationSeconds: number | 'auto';
+  ratio: AspectRatio | 'auto';
+  series: SeriesOption;
+}
+

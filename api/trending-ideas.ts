@@ -101,13 +101,22 @@ export async function handleTrendingIdeas(req: ApiRequest, res: ApiResponse) {
     body = req.body as Record<string, unknown>;
   }
 
-  const { model, excludeIdeas } = body;
+  const { model, excludeIdeas, durationSeconds: rawReqDuration, ratio: rawReqRatio, series: rawReqSeries } = body;
   const chosenModel = typeof model === 'string' && ALLOWED_MODELS.has(model) ? model : 'gemini-4-hydrogen';
   const excludedList = Array.isArray(excludeIdeas)
     ? excludeIdeas
         .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
         .slice(-15)
     : [];
+
+  const requestedDuration =
+    typeof rawReqDuration === 'number' && Number.isFinite(rawReqDuration) ? clampDuration(rawReqDuration) : null;
+  const requestedRatio =
+    typeof rawReqRatio === 'string' && VALID_RATIOS.has(rawReqRatio) ? rawReqRatio : null;
+  const requestedSeries =
+    typeof rawReqSeries === 'string' && VALID_SERIES.has(rawReqSeries.toUpperCase())
+      ? rawReqSeries.toUpperCase()
+      : null;
 
   const anglePool = [
     'skenario ekstrem WHAT IF dari berita sains, luar angkasa, biologi, atau AI terbaru (gaya: Apa yang terjadi jika...)',
@@ -123,6 +132,25 @@ export async function handleTrendingIdeas(req: ApiRequest, res: ApiResponse) {
       ? `\nHINDARI topik-topik berikut karena sudah pernah ditampilkan:\n${excludedList.map((i) => `- ${i}`).join('\n')}`
       : '';
 
+  const prefLines: string[] = [];
+  if (requestedDuration) {
+    prefLines.push(`- Target Durasi WAJIB untuk ke-3 rekomendasi: sekitar ${requestedDuration} detik.`);
+  }
+  if (requestedRatio) {
+    prefLines.push(`- Aspek Rasio WAJIB untuk ke-3 rekomendasi: ${requestedRatio}.`);
+  }
+  if (requestedSeries) {
+    prefLines.push(`- Seri Konten WAJIB untuk ke-3 rekomendasi: ${requestedSeries}.`);
+  }
+
+  const formatInstruction =
+    prefLines.length > 0
+      ? `Buat TEPAT 3 rekomendasi topik video untuk kreator edukasi/edutainment "Jadi Gini" (@JadiGinii12) yang masing-masing BERBEDA temanya sesuai pengaturan user berikut:\n${prefLines.join('\n')}`
+      : `Buat TEPAT 3 rekomendasi topik video untuk kreator edukasi/edutainment "Jadi Gini" (@JadiGinii12) yang masing-masing BERBEDA tema dan BERBEDA format durasinya (jangan seragam!):
+- Rekomendasi 1: format kilat / cepat (mis. 30 atau 45 detik, 9:16, cocok untuk fakta plot-twist atau mitos cepat).
+- Rekomendasi 2: format standar Shorts/Reels (mis. 45 atau 60 detik, 9:16, cocok untuk pertanyaan KENAPA? atau WHAT IF? yang lagi ramai).
+- Rekomendasi 3: format penjelasan lebih dalam / cerita viral (mis. 90 atau 120 detik, boleh 9:16 atau 16:9 sesuai gaya video viralnya).`;
+
   const prompt = `Tanggal hari ini: ${todayStr}.
 Gunakan Google Search untuk mencari topik, fenomena, berita unik, atau pembahasan yang SEDANG VIRAL atau ramai dibicarakan di YouTube Shorts, TikTok, Reels, atau internet (Indonesia & global) saat ini, lalu kurasi khusus untuk gaya kanal YouTube "@JadiGinii12" (edukasi animasi cutout 2D santai dengan hook penasaran seperti "Apa yang terjadi jika...", "Kenapa...", "Tau nggak sih...", dan "Ternyata...").
 
@@ -132,10 +160,7 @@ Fokus sudut pandang utama kali ini: ${randomAngle}, sambil tetap memadukan pilar
 3. Fakta plot-twist / terdengar mustahil (counter-intuitive) dari hal populer.
 4. Isu uang, hukum, atau teknologi di Indonesia yang lagi ramai dibahas (hindari gosip selebriti/drama receh yang tidak ada unsur edukasinya).${excludeSection}
 
-Buat TEPAT 3 rekomendasi topik video untuk kreator edukasi/edutainment "Jadi Gini" (@JadiGinii12) yang masing-masing BERBEDA tema dan BERBEDA format durasinya (jangan seragam!):
-- Rekomendasi 1: format kilat / cepat (mis. 30 atau 45 detik, 9:16, cocok untuk fakta plot-twist atau mitos cepat).
-- Rekomendasi 2: format standar Shorts/Reels (mis. 45 atau 60 detik, 9:16, cocok untuk pertanyaan KENAPA? atau WHAT IF? yang lagi ramai).
-- Rekomendasi 3: format penjelasan lebih dalam / cerita viral (mis. 90 atau 120 detik, boleh 9:16 atau 16:9 sesuai gaya video viralnya).
+${formatInstruction}
 
 Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan struktur:
 {
@@ -311,22 +336,24 @@ Catatan penting:
         const idea = typeof row.idea === 'string' ? row.idea.trim() : '';
         if (!idea) return null;
 
-        const durationSeconds = clampDuration(row.durationSeconds);
+        const durationSeconds = requestedDuration ?? clampDuration(row.durationSeconds);
         const viralRate = clampViralRate(row.viralRate, idx);
         const series =
-          typeof row.series === 'string' && VALID_SERIES.has(row.series.toUpperCase())
+          requestedSeries ??
+          (typeof row.series === 'string' && VALID_SERIES.has(row.series.toUpperCase())
             ? row.series.toUpperCase()
-            : 'KENAPA?';
+            : 'KENAPA?');
         const hookType =
           typeof row.hookType === 'string' && VALID_HOOKS.has(row.hookType.toLowerCase())
             ? row.hookType.toLowerCase()
             : 'pertanyaan';
         const ratio =
-          typeof row.ratio === 'string' && VALID_RATIOS.has(row.ratio)
+          requestedRatio ??
+          (typeof row.ratio === 'string' && VALID_RATIOS.has(row.ratio)
             ? row.ratio
             : durationSeconds >= 100
               ? '16:9'
-              : '9:16';
+              : '9:16');
         let pacing =
           typeof row.pacing === 'string' && VALID_PACINGS.has(row.pacing.toLowerCase())
             ? row.pacing.toLowerCase()

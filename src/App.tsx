@@ -17,6 +17,7 @@ import type {
   StudioTab,
   StudioWorkflowStage,
   TrendingIdeaSuggestion,
+  TrendingSearchPrefs,
   UploadedSkillBundle,
   UploadedVoAudio,
 } from './types/studio';
@@ -64,6 +65,11 @@ export default function App() {
   const [isFetchingIdeas, setIsFetchingIdeas] = useState(false);
   const [trendingIdeas, setTrendingIdeas] = useState<TrendingIdeaSuggestion[]>([]);
   const [trendingError, setTrendingError] = useState<string | null>(null);
+  const [trendingPrefs, setTrendingPrefs] = useState<TrendingSearchPrefs>({
+    durationSeconds: 'auto',
+    ratio: 'auto',
+    series: 'AUTO',
+  });
   const seenTrendingRef = useRef<string[]>([]);
 
   const [project, setProject] = useState<StudioProject | null>(null);
@@ -340,6 +346,9 @@ export default function App() {
         body: JSON.stringify({
           model: geminiModel,
           excludeIdeas: seenTrendingRef.current,
+          durationSeconds: trendingPrefs.durationSeconds === 'auto' ? undefined : trendingPrefs.durationSeconds,
+          ratio: trendingPrefs.ratio === 'auto' ? undefined : trendingPrefs.ratio,
+          series: trendingPrefs.series === 'AUTO' ? undefined : trendingPrefs.series,
         }),
       });
       const rawBody = await response.text();
@@ -370,7 +379,7 @@ export default function App() {
     } finally {
       setIsFetchingIdeas(false);
     }
-  }, [geminiModel, showToast]);
+  }, [geminiModel, showToast, trendingPrefs]);
 
   const handleSelectTrendingIdea = useCallback(
     (item: TrendingIdeaSuggestion) => {
@@ -403,10 +412,12 @@ export default function App() {
             isFetchingIdeas={isFetchingIdeas}
             trendingIdeas={trendingIdeas}
             trendingError={trendingError}
+            trendingPrefs={trendingPrefs}
             engineMode={engineMode}
             serverHasKey={serverHasKey}
             onChange={(patch) => setFormValues((prev) => ({ ...prev, ...patch }))}
             onToggleVoTags={setIncludeVoTags}
+            onTrendingPrefsChange={(patch) => setTrendingPrefs((prev) => ({ ...prev, ...patch }))}
             onFetchTrendingIdeas={() => void handleFetchTrendingIdeas()}
             onSelectTrendingIdea={handleSelectTrendingIdea}
             onDismissTrendingIdeas={() => {

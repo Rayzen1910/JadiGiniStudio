@@ -8,6 +8,7 @@ import type {
   PacingType,
   SeriesOption,
   TrendingIdeaSuggestion,
+  TrendingSearchPrefs,
 } from '../types/studio';
 import { DURATION_PRESETS } from '../utils/studioGenerator';
 
@@ -18,10 +19,12 @@ interface IdeaFormCardProps {
   isFetchingIdeas: boolean;
   trendingIdeas: TrendingIdeaSuggestion[];
   trendingError: string | null;
+  trendingPrefs: TrendingSearchPrefs;
   engineMode: EngineMode;
   serverHasKey: boolean | null;
   onChange: (patch: Partial<IdeaFormValues>) => void;
   onToggleVoTags: (checked: boolean) => void;
+  onTrendingPrefsChange: (patch: Partial<TrendingSearchPrefs>) => void;
   onFetchTrendingIdeas: () => void;
   onSelectTrendingIdea: (item: TrendingIdeaSuggestion) => void;
   onDismissTrendingIdeas: () => void;
@@ -35,10 +38,12 @@ export function IdeaFormCard({
   isFetchingIdeas,
   trendingIdeas,
   trendingError,
+  trendingPrefs,
   engineMode,
   serverHasKey,
   onChange,
   onToggleVoTags,
+  onTrendingPrefsChange,
   onFetchTrendingIdeas,
   onSelectTrendingIdea,
   onDismissTrendingIdeas,
@@ -46,6 +51,7 @@ export function IdeaFormCard({
 }: IdeaFormCardProps) {
   const isPresetDuration = DURATION_PRESETS.some((p) => p.value === values.durationSeconds);
   const [customMode, setCustomMode] = useState(!isPresetDuration);
+  const [showTrendingPrefs, setShowTrendingPrefs] = useState(false);
 
   useEffect(() => {
     const matchesPreset = DURATION_PRESETS.some((p) => p.value === values.durationSeconds);
@@ -71,7 +77,7 @@ export function IdeaFormCard({
             </label>
             <button
               type="button"
-              onClick={onFetchTrendingIdeas}
+              onClick={() => setShowTrendingPrefs((prev) => !prev)}
               disabled={isFetchingIdeas || isGenerating}
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/40 hover:border-outline hover:bg-accent/30 transition-colors font-label text-label-sm cursor-pointer disabled:opacity-50"
             >
@@ -90,6 +96,96 @@ export function IdeaFormCard({
             className="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
             required
           />
+
+          {showTrendingPrefs && (
+            <div className="rounded-md border-2 border-outline bg-surface-container p-3 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-label text-label-sm text-on-surface flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">
+                    tune
+                  </span>
+                  Setting Pencarian Ide Viral
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowTrendingPrefs(false)}
+                  className="px-2 py-0.5 rounded-sm bg-surface-container-low border border-outline/30 hover:border-outline font-label text-label-sm text-on-surface-variant cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm text-on-surface-variant">Durasi</span>
+                  <select
+                    value={String(trendingPrefs.durationSeconds)}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      onTrendingPrefsChange({
+                        durationSeconds: val === 'auto' ? 'auto' : Number(val),
+                      });
+                    }}
+                    className="w-full rounded-DEFAULT border border-outline/30 bg-surface-container-low px-2.5 py-1.5 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    <option value="auto">Bebas (Campur)</option>
+                    <option value="30">30 detik</option>
+                    <option value="45">45 detik</option>
+                    <option value="60">60 detik</option>
+                    <option value="90">90 detik</option>
+                    <option value="120">120 detik</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm text-on-surface-variant">Aspek Rasio</span>
+                  <select
+                    value={trendingPrefs.ratio}
+                    onChange={(e) =>
+                      onTrendingPrefsChange({ ratio: e.target.value as AspectRatio | 'auto' })
+                    }
+                    className="w-full rounded-DEFAULT border border-outline/30 bg-surface-container-low px-2.5 py-1.5 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    <option value="auto">Bebas</option>
+                    <option value="9:16">9:16 (Shorts/Reels)</option>
+                    <option value="16:9">16:9 (Landscape)</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm text-on-surface-variant">Seri Konten</span>
+                  <select
+                    value={trendingPrefs.series}
+                    onChange={(e) =>
+                      onTrendingPrefsChange({ series: e.target.value as SeriesOption })
+                    }
+                    className="w-full rounded-DEFAULT border border-outline/30 bg-surface-container-low px-2.5 py-1.5 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
+                  >
+                    <option value="AUTO">Otomatis</option>
+                    <option value="WHAT IF?">WHAT IF?</option>
+                    <option value="KENAPA?">KENAPA?</option>
+                    <option value="CARA KERJA">CARA KERJA</option>
+                    <option value="AWAL MULA">AWAL MULA</option>
+                  </select>
+                </label>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowTrendingPrefs(false);
+                  onFetchTrendingIdeas();
+                }}
+                disabled={isFetchingIdeas || isGenerating}
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform font-label text-label-md cursor-pointer disabled:opacity-50"
+              >
+                <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
+                  auto_awesome
+                </span>
+                <span>{isFetchingIdeas ? 'Mencari Ide Viral...' : 'Cari Ide Sekarang'}</span>
+              </button>
+            </div>
+          )}
 
           {trendingError && (
             <div className="rounded-DEFAULT border border-error/40 bg-error-container text-on-error-container px-3 py-2 font-body text-body-md">
