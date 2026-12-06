@@ -79,6 +79,15 @@ export default function App() {
   const [skillBundle, setSkillBundle] = useState<UploadedSkillBundle | null>(() => readSyncSkillBundle());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const outputSectionRef = useRef<HTMLElement | null>(null);
+
+  const scrollToOutputSection = useCallback(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        outputSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -211,6 +220,7 @@ export default function App() {
         setWorkflowStage('vo_prep');
         setHistory((prev) => [cloneProject(result), ...prev].slice(0, 12));
         showToast('Naskah VO siap! Buat & upload audio di AI Studio TTS dulu ya.');
+        scrollToOutputSection();
       } catch (err) {
         const reason = err instanceof Error ? err.message : 'Gagal menghubungi Gemini AI';
         setGenerationError(reason);
@@ -219,7 +229,7 @@ export default function App() {
         setIsGenerating(false);
       }
     },
-    [engineMode, geminiModel, showToast]
+    [engineMode, geminiModel, scrollToOutputSection, showToast]
   );
 
   const handleSubmit = (e: FormEvent) => {
@@ -294,6 +304,7 @@ export default function App() {
     });
     setWorkflowStage('vo_prep');
     showToast('Memuat proyek dari riwayat');
+    scrollToOutputSection();
   };
 
   const handleVoAudioLoaded = useCallback(
@@ -440,7 +451,7 @@ export default function App() {
           )}
         </section>
 
-        <section className="lg:col-span-7 flex flex-col gap-gutter-md">
+        <section ref={outputSectionRef} className="lg:col-span-7 flex flex-col gap-gutter-md scroll-mt-20">
           {generationError && (
             <div
               role="alert"
