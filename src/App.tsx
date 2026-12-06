@@ -68,19 +68,15 @@ export default function App() {
   const seenTrendingRef = useRef<string[]>([]);
 
   const [project, setProject] = useState<StudioProject | null>(null);
+  const [workspaceTab, setWorkspaceTab] = useState<'setup' | 'result'>('setup');
   const [workflowStage, setWorkflowStage] = useState<StudioWorkflowStage>('vo_prep');
   const [voAudio, setVoAudio] = useState<UploadedVoAudio | null>(null);
   const [skillBundle, setSkillBundle] = useState<UploadedSkillBundle | null>(() => readSyncSkillBundle());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const outputSectionRef = useRef<HTMLElement | null>(null);
 
-  const scrollToOutputSection = useCallback(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        outputSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
+  const scrollToTopSmooth = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
@@ -212,8 +208,9 @@ export default function App() {
           return null;
         });
         setWorkflowStage('vo_prep');
+        setWorkspaceTab('result');
         showToast('Naskah VO siap! Buat & upload audio di AI Studio TTS dulu ya.');
-        scrollToOutputSection();
+        scrollToTopSmooth();
       } catch (err) {
         const reason = err instanceof Error ? err.message : 'Gagal menghubungi Gemini AI';
         setGenerationError(reason);
@@ -222,7 +219,7 @@ export default function App() {
         setIsGenerating(false);
       }
     },
-    [engineMode, geminiModel, scrollToOutputSection, showToast]
+    [engineMode, geminiModel, scrollToTopSmooth, showToast]
   );
 
   const handleSubmit = (e: FormEvent) => {
@@ -396,190 +393,151 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <StudioHeader engineMode={engineMode} onOpenSettings={() => setSettingsOpen(true)} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md lg:py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-        <section className="lg:col-span-5 flex flex-col gap-gutter-md">
-          <IdeaFormCard
-            values={formValues}
-            includeVoTags={includeVoTags}
-            isGenerating={isGenerating}
-            isFetchingIdeas={isFetchingIdeas}
-            trendingIdeas={trendingIdeas}
-            trendingError={trendingError}
-            trendingPrefs={trendingPrefs}
-            engineMode={engineMode}
-            serverHasKey={serverHasKey}
-            onChange={(patch) => setFormValues((prev) => ({ ...prev, ...patch }))}
-            onToggleVoTags={setIncludeVoTags}
-            onTrendingPrefsChange={(patch) => setTrendingPrefs((prev) => ({ ...prev, ...patch }))}
-            onFetchTrendingIdeas={() => void handleFetchTrendingIdeas()}
-            onSelectTrendingIdea={handleSelectTrendingIdea}
-            onDismissTrendingIdeas={() => {
-              setTrendingIdeas([]);
-              setTrendingError(null);
-            }}
-            onSubmit={handleSubmit}
-          />
-          {project && (
-            <SkillZipCard
-              skillBundle={skillBundle}
-              onSkillLoaded={handleSkillLoaded}
-              onClearSkill={handleClearSkill}
-              onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
-              onError={showToast}
-            />
-          )}
-        </section>
-
-        <section ref={outputSectionRef} className="lg:col-span-7 flex flex-col gap-gutter-md scroll-mt-20">
-          {generationError && (
-            <div
-              role="alert"
-              className="rounded-lg bg-error-container text-on-error-container border-2 border-error p-gutter-md flex flex-col gap-gutter-sm"
+      <main className="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md lg:py-gutter-lg flex flex-col gap-gutter-md">
+        <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div
+            role="tablist"
+            aria-label="Navigasi Utama Studio"
+            className="flex flex-wrap sm:inline-flex items-center gap-gutter-xs p-1.5 rounded-md bg-surface-container border-2 border-outline shadow-[2px_2px_0px_#1E1F24] w-full sm:w-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="ws-tab-setup"
+              aria-selected={workspaceTab === 'setup'}
+              aria-controls="ws-panel-setup"
+              onClick={() => setWorkspaceTab('setup')}
+              className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs px-3.5 sm:px-4 py-2 rounded-DEFAULT transition-colors duration-state-change ease-state-change cursor-pointer ${
+                workspaceTab === 'setup'
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-transparent text-on-surface hover:bg-surface-container-low'
+              }`}
             >
-              <div className="flex items-start gap-gutter-sm">
-                <span className="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">
-                  error
+              <span
+                className={`material-symbols-outlined text-[18px] shrink-0 ${
+                  workspaceTab === 'setup' ? 'text-accent' : 'text-secondary'
+                }`}
+                aria-hidden="true"
+              >
+                lightbulb
+              </span>
+              <span className="font-label text-label-lg">1. Ide &amp; Struktur Video</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="ws-tab-result"
+              aria-selected={workspaceTab === 'result'}
+              aria-controls="ws-panel-result"
+              onClick={() => setWorkspaceTab('result')}
+              className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-gutter-xs px-3.5 sm:px-4 py-2 rounded-DEFAULT transition-colors duration-state-change ease-state-change cursor-pointer ${
+                workspaceTab === 'result'
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-transparent text-on-surface hover:bg-surface-container-low'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined text-[18px] shrink-0 ${
+                  workspaceTab === 'result' ? 'text-accent' : 'text-secondary'
+                }`}
+                aria-hidden="true"
+              >
+                auto_awesome
+              </span>
+              <span className="font-label text-label-lg">2. Hasil &amp; Produksi</span>
+              {project && (
+                <span className="px-1.5 py-0.5 rounded-sm bg-accent text-on-accent font-label text-label-sm">
+                  Siap
                 </span>
-                <div className="flex flex-col gap-gutter-xs flex-1">
-                  <h3 className="font-title text-title-md">Gagal Menghasilkan Naskah Gemini AI</h3>
-                  <p className="font-body text-body-md">{generationError}</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-gutter-sm pl-7">
-                <button
-                  type="button"
-                  onClick={() => {
-                    checkHealth();
-                    void runGeneration(formValues);
-                  }}
-                  className="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary border border-outline hover:opacity-90 transition-opacity font-label text-label-sm cursor-pointer"
-                >
-                  Coba Lagi
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setGenerationError(null);
-                    handleSaveSettings('instant', geminiModel);
-                  }}
-                  className="px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/40 hover:bg-surface-container transition-colors font-label text-label-sm cursor-pointer"
-                >
-                  Pakai Mode Instan (Template Lokal)
-                </button>
+              )}
+            </button>
+          </div>
+
+          {workspaceTab === 'result' && (
+            <button
+              type="button"
+              onClick={() => setWorkspaceTab('setup')}
+              className="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/30 hover:border-outline hover:bg-surface-container transition-colors cursor-pointer w-full sm:w-auto"
+            >
+              <span className="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">
+                tune
+              </span>
+              <span className="font-label text-label-lg">Ubah Topik / Parameter</span>
+            </button>
+          )}
+        </div>
+
+        {generationError && (
+          <div
+            role="alert"
+            className="rounded-lg bg-error-container text-on-error-container border-2 border-error p-gutter-md flex flex-col gap-gutter-sm"
+          >
+            <div className="flex items-start gap-gutter-sm">
+              <span className="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">
+                error
+              </span>
+              <div className="flex flex-col gap-gutter-xs flex-1">
+                <h3 className="font-title text-title-md">Gagal Menghasilkan Naskah Gemini AI</h3>
+                <p className="font-body text-body-md">{generationError}</p>
               </div>
             </div>
-          )}
+            <div className="flex flex-wrap items-center gap-gutter-sm pl-7">
+              <button
+                type="button"
+                onClick={() => {
+                  checkHealth();
+                  void runGeneration(formValues);
+                }}
+                className="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary border border-outline hover:opacity-90 transition-opacity font-label text-label-sm cursor-pointer"
+              >
+                Coba Lagi
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setGenerationError(null);
+                  handleSaveSettings('instant', geminiModel);
+                }}
+                className="px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/40 hover:bg-surface-container transition-colors font-label text-label-sm cursor-pointer"
+              >
+                Pakai Mode Instan (Template Lokal)
+              </button>
+            </div>
+          </div>
+        )}
 
-          {project ? (
-            <>
-              <div className="rounded-md border-2 border-outline bg-surface-container-low p-1.5 flex flex-wrap gap-gutter-xs shadow-[3px_3px_0px_#1E1F24]">
-                <button
-                  type="button"
-                  onClick={() => setWorkflowStage('vo_prep')}
-                  className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT transition-colors cursor-pointer ${
-                    workflowStage === 'vo_prep'
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-transparent text-on-surface hover:bg-surface-container'
-                  }`}
-                >
-                  <span
-                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
-                      voAudio
-                        ? 'bg-success text-on-success'
-                        : workflowStage === 'vo_prep'
-                          ? 'bg-accent text-on-accent'
-                          : 'bg-surface-container-high text-on-surface'
-                    }`}
-                  >
-                    {voAudio ? '✓' : '1'}
-                  </span>
-                  <span className="font-label text-label-lg">1. Buat &amp; Upload VO (AI Studio TTS)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWorkflowStage('full_prompt')}
-                  className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT transition-colors cursor-pointer ${
-                    workflowStage === 'full_prompt'
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-transparent text-on-surface hover:bg-surface-container'
-                  }`}
-                >
-                  <span
-                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
-                      workflowStage === 'full_prompt'
-                        ? 'bg-accent text-on-accent'
-                        : 'bg-surface-container-high text-on-surface'
-                    }`}
-                  >
-                    2
-                  </span>
-                  <span className="font-label text-label-lg">2. Prompt Lengkap &amp; Buka Claude</span>
-                </button>
-              </div>
+        {workspaceTab === 'setup' ? (
+          <div
+            role="tabpanel"
+            id="ws-panel-setup"
+            aria-labelledby="ws-tab-setup"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
+          >
+            <div className="lg:col-span-7 flex flex-col gap-gutter-md min-w-0">
+              <IdeaFormCard
+                values={formValues}
+                includeVoTags={includeVoTags}
+                isGenerating={isGenerating}
+                isFetchingIdeas={isFetchingIdeas}
+                trendingIdeas={trendingIdeas}
+                trendingError={trendingError}
+                trendingPrefs={trendingPrefs}
+                engineMode={engineMode}
+                serverHasKey={serverHasKey}
+                onChange={(patch) => setFormValues((prev) => ({ ...prev, ...patch }))}
+                onToggleVoTags={setIncludeVoTags}
+                onTrendingPrefsChange={(patch) => setTrendingPrefs((prev) => ({ ...prev, ...patch }))}
+                onFetchTrendingIdeas={() => void handleFetchTrendingIdeas()}
+                onSelectTrendingIdea={handleSelectTrendingIdea}
+                onDismissTrendingIdeas={() => {
+                  setTrendingIdeas([]);
+                  setTrendingError(null);
+                }}
+                onSubmit={handleSubmit}
+              />
+            </div>
 
-              {workflowStage === 'vo_prep' ? (
-                <VoPrepStageCard
-                  project={project}
-                  includeVoTags={includeVoTags}
-                  voAudio={voAudio}
-                  onSceneVoChange={handleSceneVoChange}
-                  onVoAudioLoaded={handleVoAudioLoaded}
-                  onClearVoAudio={handleClearVoAudio}
-                  onCopy={copyText}
-                  onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
-                  onProceedToFullPrompt={() => {
-                    setWorkflowStage('full_prompt');
-                    setActiveTab('claude');
-                  }}
-                  onError={showToast}
-                />
-              ) : (
-                <>
-                  <OutputHeaderCard
-                    project={project}
-                    includeVoTags={includeVoTags}
-                    skillBundle={skillBundle}
-                    voAudio={voAudio}
-                    onDownloadTxt={handleDownloadTxt}
-                    onCopyAndOpenClaude={handleCopyAndOpenClaude}
-                    onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
-                  />
-                  <OutputTabs
-                    project={project}
-                    activeTab={activeTab}
-                    includeVoTags={includeVoTags}
-                    skillBundle={skillBundle}
-                    voAudio={voAudio}
-                    onTabChange={setActiveTab}
-                    onSceneVoChange={handleSceneVoChange}
-                    onCopy={copyText}
-                    onCopyAndOpenClaude={handleCopyAndOpenClaude}
-                    onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
-                    onBackToVoPrep={() => setWorkflowStage('vo_prep')}
-                  />
-                </>
-              )}
-            </>
-          ) : (
-            <div className="flex flex-col gap-gutter-md">
-              <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg min-h-[250px] flex flex-col items-center justify-center text-center gap-gutter-md">
-                <div className="w-14 h-14 rounded-md bg-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[28px] text-on-accent" aria-hidden="true">
-                    edit_note
-                  </span>
-                </div>
-                <div className="flex flex-col gap-gutter-xs max-w-md">
-                  <h2 className="font-headline text-headline-lg text-on-surface">
-                    Siap Buat Naskah &amp; Referensi Video
-                  </h2>
-                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                    Isi topik Anda pada kolom di sebelah kiri untuk menyusun naskah hook, bridge{' '}
-                    <strong className="text-on-surface">“Jadi gini...”</strong>, storyboard motion, dan file{' '}
-                    <span className="font-mono text-mono-sm">referensi video.txt</span>.
-                  </p>
-                </div>
-              </article>
-
+            <div className="lg:col-span-5 flex flex-col gap-gutter-md min-w-0">
               <SkillZipCard
                 skillBundle={skillBundle}
                 onSkillLoaded={handleSkillLoaded}
@@ -588,8 +546,136 @@ export default function App() {
                 onError={showToast}
               />
             </div>
-          )}
-        </section>
+          </div>
+        ) : (
+          <section
+            role="tabpanel"
+            id="ws-panel-result"
+            aria-labelledby="ws-tab-result"
+            className="flex flex-col gap-gutter-md min-w-0"
+          >
+            {project ? (
+              <>
+                <div className="rounded-md border-2 border-outline bg-surface-container-low p-1.5 flex flex-wrap gap-gutter-xs shadow-[3px_3px_0px_#1E1F24]">
+                  <button
+                    type="button"
+                    onClick={() => setWorkflowStage('vo_prep')}
+                    className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT transition-colors cursor-pointer ${
+                      workflowStage === 'vo_prep'
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-transparent text-on-surface hover:bg-surface-container'
+                    }`}
+                  >
+                    <span
+                      className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                        voAudio
+                          ? 'bg-success text-on-success'
+                          : workflowStage === 'vo_prep'
+                            ? 'bg-accent text-on-accent'
+                            : 'bg-surface-container-high text-on-surface'
+                      }`}
+                    >
+                      {voAudio ? '✓' : '1'}
+                    </span>
+                    <span className="font-label text-label-lg">1. Buat &amp; Upload VO (AI Studio TTS)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWorkflowStage('full_prompt')}
+                    className={`flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT transition-colors cursor-pointer ${
+                      workflowStage === 'full_prompt'
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-transparent text-on-surface hover:bg-surface-container'
+                    }`}
+                  >
+                    <span
+                      className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                        workflowStage === 'full_prompt'
+                          ? 'bg-accent text-on-accent'
+                          : 'bg-surface-container-high text-on-surface'
+                      }`}
+                    >
+                      2
+                    </span>
+                    <span className="font-label text-label-lg">2. Prompt Lengkap &amp; Buka Claude</span>
+                  </button>
+                </div>
+
+                {workflowStage === 'vo_prep' ? (
+                  <VoPrepStageCard
+                    project={project}
+                    includeVoTags={includeVoTags}
+                    voAudio={voAudio}
+                    onSceneVoChange={handleSceneVoChange}
+                    onVoAudioLoaded={handleVoAudioLoaded}
+                    onClearVoAudio={handleClearVoAudio}
+                    onCopy={copyText}
+                    onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
+                    onProceedToFullPrompt={() => {
+                      setWorkflowStage('full_prompt');
+                      setActiveTab('claude');
+                      scrollToTopSmooth();
+                    }}
+                    onError={showToast}
+                  />
+                ) : (
+                  <>
+                    <OutputHeaderCard
+                      project={project}
+                      includeVoTags={includeVoTags}
+                      skillBundle={skillBundle}
+                      voAudio={voAudio}
+                      onDownloadTxt={handleDownloadTxt}
+                      onCopyAndOpenClaude={handleCopyAndOpenClaude}
+                      onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
+                    />
+                    <OutputTabs
+                      project={project}
+                      activeTab={activeTab}
+                      includeVoTags={includeVoTags}
+                      skillBundle={skillBundle}
+                      voAudio={voAudio}
+                      onTabChange={setActiveTab}
+                      onSceneVoChange={handleSceneVoChange}
+                      onCopy={copyText}
+                      onCopyAndOpenClaude={handleCopyAndOpenClaude}
+                      onCopyVoAndOpenTts={handleCopyVoAndOpenTts}
+                      onBackToVoPrep={() => setWorkflowStage('vo_prep')}
+                    />
+                  </>
+                )}
+              </>
+            ) : (
+              <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg min-h-[260px] flex flex-col items-center justify-center text-center gap-gutter-md">
+                <div className="w-14 h-14 rounded-md bg-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[28px] text-on-accent" aria-hidden="true">
+                    edit_note
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs max-w-md">
+                  <h2 className="font-headline text-headline-lg text-on-surface">
+                    Belum Ada Naskah yang Dibuat
+                  </h2>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    Isi topik Anda di tab <strong>1. Ide &amp; Struktur Video</strong> lalu klik{' '}
+                    <strong>Generate</strong> untuk mulai menyusun VO, storyboard, dan{' '}
+                    <span className="font-mono text-mono-sm">referensi video.txt</span>.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceTab('setup')}
+                  className="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-md bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform font-label text-label-lg cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    lightbulb
+                  </span>
+                  <span>Isi Topik &amp; Generate</span>
+                </button>
+              </article>
+            )}
+          </section>
+        )}
       </main>
 
       <EngineSettingsModal
