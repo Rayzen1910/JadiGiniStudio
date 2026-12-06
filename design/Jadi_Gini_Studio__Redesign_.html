@@ -1,0 +1,1410 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadi Gini Studio — Generator Naskah &amp; Referensi Video</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="736d50b34516f5db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#F3DFC1',
+        'cream-soft': '#EFE3CE',
+        'grid-line': '#DFD0B6',
+        'charcoal': '#1E1F24',
+        'golden-yellow': '#FFC107',
+        'deep-amber': '#FF8F00',
+        'crisp-white': '#FFFDF7',
+        'primary': '#1E1F24',
+        'on-primary': '#FFFDF7',
+        'secondary': '#FF8F00',
+        'on-secondary': '#1E1F24',
+        'accent': '#FFC107',
+        'on-accent': '#1E1F24',
+        'surface': '#F3DFC1',
+        'surface-container-low': '#FFFDF7',
+        'surface-container': '#EFE3CE',
+        'surface-container-high': '#FFEED7',
+        'on-surface': '#1E1F24',
+        'on-surface-variant': '#52452F',
+        'outline': '#1E1F24',
+        'outline-variant': '#DFD0B6',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['12px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .studio-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(223, 208, 182, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(223, 208, 182, 0.55) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #EFE3CE;
+      border-radius: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C7B493;
+      border-radius: 6px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body studio-grid-bg antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Studio Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-low border-b border-outline/20">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Jadi Gini Mascot SVG -->
+          <div class="w-10 h-10 shrink-0 rounded-md bg-primary flex items-center justify-center border border-outline shadow-[2px_2px_0px_#FFC107]">
+            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 8C8 5.79086 9.79086 4 12 4H28C30.2091 4 32 5.79086 32 8V24C32 26.2091 30.2091 28 28 28H17L10 34V28H12C9.79086 28 8 26.2091 8 24V8Z" fill="#FFFDF7"></path>
+              <circle cx="20" cy="14.5" r="5.5" fill="#FFC107"></circle>
+              <path d="M17.5 19.5H22.5V21.5C22.5 22.3284 21.8284 23 21 23H19C18.1716 23 17.5 22.3284 17.5 21.5V19.5Z" fill="#FF8F00"></path>
+              <path d="M19.2 12.2C19.2 11.5 19.8 11 20.4 11C21.1 11 21.6 11.5 21.6 12.1C21.6 12.6 21.2 12.9 20.7 13.3C20.2 13.7 20 14 20 14.7" stroke="#1E1F24" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="20" cy="16.8" r="0.9" fill="#1E1F24"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Jadi Gini Studio</h1>
+              <span data-design-text-token="label-sm" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm bg-accent text-on-accent border border-outline">@jadi-gini-creator</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hidden sm:block">
+              Ide → Naskah Hook + “Jadi gini...” → Storyboard &amp; <span class="font-mono text-mono-sm">referensi video.txt</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="btn-mode-badge" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer" title="Pengaturan Engine AI">
+            <span id="mode-dot" class="w-2 h-2 rounded-full bg-success"></span>
+            <span id="mode-label" data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">Mode Instan</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Rail: Ide & Konfigurasi -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- Primary Input Sheet -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">lightbulb</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Ide &amp; Struktur Video</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline/20 shrink-0">
+              Anti-“Nahh” Aktif
+            </span>
+          </header>
+
+          <form id="idea-form" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Topik / Ide Konten</span>
+              <textarea id="input-idea" rows="3" placeholder="Contoh: Kenapa langit warnanya biru? atau What if manusia nggak perlu tidur?" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent" required></textarea>
+            </label>
+
+            <!-- Quick Preset Chips -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Contoh Ide Cepat</span>
+              <div class="flex flex-wrap gap-gutter-xs" id="preset-container">
+                <button type="button" data-preset="whatif" class="preset-chip px-2.5 py-1.5 rounded-DEFAULT bg-surface-container hover:bg-accent/50 text-on-surface border border-outline/20 transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">WHAT IF? Bumi berhenti</span>
+                </button>
+                <button type="button" data-preset="kenapa" class="preset-chip px-2.5 py-1.5 rounded-DEFAULT bg-surface-container hover:bg-accent/50 text-on-surface border border-outline/20 transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">KENAPA? Kucing suka kotak</span>
+                </button>
+                <button type="button" data-preset="carakerja" class="preset-chip px-2.5 py-1.5 rounded-DEFAULT bg-surface-container hover:bg-accent/50 text-on-surface border border-outline/20 transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">CARA KERJA QRIS</span>
+                </button>
+                <button type="button" data-preset="awalmula" class="preset-chip px-2.5 py-1.5 rounded-DEFAULT bg-surface-container hover:bg-accent/50 text-on-surface border border-outline/20 transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">AWAL MULA kata “Oke”</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Options Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Seri Konten</span>
+                <select id="input-series" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+                  <option value="AUTO">Auto-Deteksi dari Ide</option>
+                  <option value="WHAT IF?">WHAT IF?</option>
+                  <option value="KENAPA?">KENAPA?</option>
+                  <option value="CARA KERJA">CARA KERJA</option>
+                  <option value="AWAL MULA">AWAL MULA</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gaya Hook Awal</span>
+                <select id="input-hook-type" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+                  <option value="pertanyaan">Pertanyaan Pemancing</option>
+                  <option value="pernyataan">Pernyataan Mengejutkan</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rasio Layar</span>
+                <select id="input-ratio" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+                  <option value="9:16">9:16 Vertikal (Shorts)</option>
+                  <option value="16:9">16:9 Horizontal (YouTube)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kedalaman Isi</span>
+                <select id="input-pacing" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+                  <option value="shorts">Standar Shorts (4-5 Scene)</option>
+                  <option value="kilat">Kilat / Padat (3 Scene)</option>
+                  <option value="deep">Mendalam (6 Scene)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Optional Notes -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Poin Khusus / Fakta Wajib <span class="font-body text-body-md text-on-surface-variant">(Opsional)</span>
+              </span>
+              <input id="input-notes" type="text" placeholder="Misal: sebutkan efek Rayleigh scattering, atau sisipkan punchline kopi" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+            </label>
+
+            <!-- VO Tag Toggle -->
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+              <input id="toggle-vo-tags" type="checkbox" checked class="w-4 h-4 rounded-sm border-outline/40 text-primary focus:ring-accent cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Sertakan tag VO AI Studio (<span class="font-mono text-mono-sm">&lt;gasp&gt;</span>, <span class="font-mono text-mono-sm">&lt;pause&gt;</span>)
+              </span>
+            </label>
+
+            <!-- Primary Generate CTA -->
+            <button id="btn-generate" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-md bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1E1F24] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1E1F24] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span id="btn-generate-text" data-design-text-token="label-lg" class="font-label text-label-lg">Generate Naskah &amp; Referensi Video</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- Compact Guardrail Reminder Strip -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-surface-container-low text-on-surface border border-outline/25 p-gutter-md">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Aturan Baku Jadi Gini Terkunci</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Hook langsung → Bridge wajib <strong class="text-on-surface">“Jadi gini...”</strong> → Blokir kata <span class="line-through text-error">“Nahh”</span> → Siap ekspor ke <span class="font-mono text-mono-sm">referensi video.txt</span>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Session History -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-surface-container-low text-on-surface border border-outline/25 p-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Riwayat Sesi Ini</h3>
+            </div>
+            <span id="history-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-2 py-0.5 rounded-full bg-surface-container text-on-surface">0</span>
+          </header>
+          <div id="history-list" class="flex flex-col gap-gutter-xs max-h-40 overflow-y-auto custom-scroll">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Belum ada riwayat tambahan.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Right Workspace: Output Studio -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+        <!-- Studio Header & Export Bar -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md sm:p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm min-w-0">
+            <h2 id="output-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Kenapa Langit Berwarna Biru?</h2>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="badge-series" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-DEFAULT font-label text-label-sm bg-accent text-on-accent border border-outline">KENAPA?</span>
+              <span id="badge-ratio" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-DEFAULT font-label text-label-sm bg-surface-container text-on-surface border border-outline/25">9:16</span>
+              <span id="badge-guardrail" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-DEFAULT bg-success-container text-on-success-container border border-success/40">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Bebas “Nahh”</span>
+              </span>
+              <span id="badge-duration" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">~42 detik • 98 kata</span>
+            </div>
+          </div>
+
+          <button id="btn-download-txt" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-primary text-on-primary border-2 border-outline shadow-[3px_3px_0px_#FFC107] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Unduh referensi video.txt</span>
+          </button>
+        </article>
+
+        <!-- Studio Tabs Container -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+          <!-- Segmented Tablist -->
+          <div role="tablist" aria-label="Panel Output Studio" class="inline-flex flex-wrap gap-gutter-xs p-1.5 rounded-md bg-surface-container border border-outline/25 self-start">
+            <button type="button" role="tab" id="tab-script" data-tab="script" aria-selected="true" aria-controls="panel-script" tabindex="0" class="tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[17px] text-accent" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Naskah &amp; VO</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-storyboard" data-tab="storyboard" aria-selected="false" aria-controls="panel-storyboard" tabindex="-1" class="tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-transparent text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">movie_edit</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Storyboard Motion</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-claude" data-tab="claude" aria-selected="false" aria-controls="panel-claude" tabindex="-1" class="tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-transparent text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">terminal</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">referensi video.txt</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-assets" data-tab="assets" aria-selected="false" aria-controls="panel-assets" tabindex="-1" class="tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-transparent text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">palette</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Aset &amp; Style Guide</span>
+            </button>
+          </div>
+
+          <!-- Active Tab Content Sheet -->
+          <div class="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg min-h-[500px]">
+
+            <!-- Panel 1: Naskah & VO -->
+            <div id="panel-script" role="tabpanel" aria-labelledby="tab-script" class="tab-panel flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline/15">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+                  Edit teks di bawah jika ingin menyesuaikan gaya bicaramu — storyboard &amp; file referensi otomatis tersinkron.
+                </p>
+                <button id="btn-copy-plain" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy Naskah</span>
+                </button>
+              </div>
+
+              <!-- Structured Editable Script Cards -->
+              <div id="script-editor-list" class="flex flex-col gap-gutter-sm"></div>
+
+              <!-- AI Studio Speech Playground Block -->
+              <div id="vo-block-wrapper" class="rounded-md border border-outline/30 bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-primary text-accent font-label text-label-sm uppercase shrink-0">AI Studio VO</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Siap Tempel ke Speech Playground (Friendly)</span>
+                  </div>
+                  <button id="btn-copy-vo" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/25 hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy VO</span>
+                  </button>
+                </div>
+                <pre id="vo-tagged-preview" class="font-mono text-mono-md text-on-surface whitespace-pre-wrap leading-relaxed bg-surface-container-low p-3 rounded-DEFAULT border border-outline/15 max-h-52 overflow-y-auto custom-scroll"></pre>
+              </div>
+            </div>
+
+            <!-- Panel 2: Storyboard Motion Graphic -->
+            <div id="panel-storyboard" role="tabpanel" aria-labelledby="tab-storyboard" class="tab-panel hidden flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline/15">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Storyboard Cutout Motion Graphic</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Gaya gabungan <strong class="text-on-surface">@ginibree</strong> &amp; <strong class="text-on-surface">@nahhjadi</strong> dengan pemicu kalimat VO (<em>VO Trigger</em>).
+                  </p>
+                </div>
+                <button id="btn-copy-storyboard" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy Storyboard</span>
+                </button>
+              </div>
+              <div id="storyboard-cards" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <!-- Panel 3: referensi video.txt -->
+            <div id="panel-claude" role="tabpanel" aria-labelledby="tab-claude" class="tab-panel hidden flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline/15">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface">referensi video.txt</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Unggah file ini bersama Naskah &amp; Audio VO ke Claude untuk di-render otomatis.
+                  </p>
+                </div>
+                <button id="btn-copy-claude" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy Semua</span>
+                </button>
+              </div>
+              <pre id="claude-txt-preview" class="font-mono text-mono-md whitespace-pre-wrap leading-relaxed bg-primary text-on-primary p-4 rounded-md border border-outline max-h-[460px] overflow-y-auto custom-scroll"></pre>
+            </div>
+
+            <!-- Panel 4: Aset & Style Guide -->
+            <div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" class="tab-panel hidden flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Palet Warna Resmi Jadi Gini</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Klik warna untuk menyalin kode hex.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm" id="palette-grid"></div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="rounded-md border border-outline/25 bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">layers</span>
+                    Daftar Aset Visual Cutout
+                  </h4>
+                  <ul id="asset-list-visual" class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface list-disc list-inside"></ul>
+                </div>
+                <div class="rounded-md border border-outline/25 bg-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">graphic_eq</span>
+                    Arahan Audio &amp; SFX
+                  </h4>
+                  <ul id="asset-list-sfx" class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface list-disc list-inside"></ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Settings Modal (Optional Gemini API Key) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/60 p-gutter-md">
+      <div class="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md animate-pop">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">memory</span>
+            Pengaturan Engine Generator
+          </h3>
+          <button id="btn-close-modal" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/20 hover:bg-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Secara default, studio ini memakai <strong class="text-on-surface">Mode Instan</strong> (otomatis di browser tanpa API key). Untuk memakai <strong class="text-on-surface">Gemini AI Live</strong> pada riset topik bebas, masukkan Gemini API Key di bawah (disimpan lokal di browser ini saja).
+        </p>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+            Gemini API Key <span class="font-body text-body-md text-on-surface-variant">(Opsional)</span>
+          </span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3">key</span>
+            <input id="input-api-key" type="password" placeholder="AIzaSy..." class="w-full rounded-md border border-outline/30 bg-surface-container-low pl-9 pr-3.5 py-2 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Model Gemini</span>
+          <select id="input-model" class="w-full rounded-md border border-outline/30 bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat &amp; Cerdas)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="btn-clear-key" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pakai Mode Instan</span>
+          </button>
+          <button id="btn-save-key" type="button" class="px-4 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Simpan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-gutter-sm px-4 py-2.5 rounded-md bg-primary text-on-primary border-2 border-accent shadow-[3px_3px_0px_#1E1F24]">
+      <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check_circle</span>
+      <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg">Disalin!</span>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================
+    const PALETTE = [
+      { name: 'Warm Cream (BG)', hex: '#F3DFC1', darkText: true },
+      { name: 'Grid Line', hex: '#DFD0B6', darkText: true },
+      { name: 'Dark Charcoal', hex: '#1E1F24', darkText: false },
+      { name: 'Golden Yellow', hex: '#FFC107', darkText: true },
+      { name: 'Deep Amber', hex: '#FF8F00', darkText: true },
+      { name: 'Crisp White', hex: '#FFFDF7', darkText: true }
+    ];
+
+    const PRESETS = {
+      whatif: {
+        idea: 'What if Bumi tiba-tiba berhenti berputar selama 1 detik?',
+        series: 'WHAT IF?',
+        hookType: 'pertanyaan',
+        notes: 'Sebutkan kecepatan rotasi khatulistiwa ~1.670 km/jam dan inersia'
+      },
+      kenapa: {
+        idea: 'Kenapa kucing selalu suka masuk ke dalam kardus sempit?',
+        series: 'KENAPA?',
+        hookType: 'pernyataan',
+        notes: 'Bahasa santai, kaitkan dengan insting berburu dan rasa aman'
+      },
+      carakerja: {
+        idea: 'Cara kerja QRIS biar sekali scan bisa masuk ke semua bank dan e-wallet',
+        series: 'CARA KERJA',
+        hookType: 'pertanyaan',
+        notes: 'Analogikan dengan penerjemah universal antar aplikasi'
+      },
+      awalmula: {
+        idea: 'Awal mula kata "Oke" dipakai di seluruh dunia',
+        series: 'AWAL MULA',
+        hookType: 'pernyataan',
+        notes: 'Singgung tren singkatan koran Boston tahun 1839 (Oll Korrect)'
+      }
+    };
+
+    const state = {
+      apiKey: '',
+      model: 'gemini-2.5-flash',
+      activeTab: 'script',
+      includeVoTags: true,
+      history: [],
+      project: null
+    };
+
+    try {
+      state.apiKey = localStorage.getItem('jg_gemini_key') || '';
+      state.model = localStorage.getItem('jg_gemini_model') || 'gemini-2.5-flash';
+    } catch (e) {
+      // Sandboxed preview fallback
+    }
+
+    // =========================================================
+    // 2. ANTI-"NAHH" GUARDRAIL & SANITIZER
+    // =========================================================
+    function sanitizeNoNah(text) {
+      if (!text) return '';
+      const cleaned = text
+        .replace(/\b[Nn]ah+[\s,.\-!]*[Jj]adi\s+gini\b/g, 'Jadi gini')
+        .replace(/^\s*[Nn]ah+[\s,.\-!]+/gm, '');
+      return cleaned.trim();
+    }
+
+    function hasNahViolation(project) {
+      if (!project || !project.scenes) return false;
+      const combined = project.scenes.map(s => s.voText).join(' ');
+      return /\bnah+\b/i.test(combined);
+    }
+
+    // =========================================================
+    // 3. SMART INSTANT GENERATOR
+    // =========================================================
+    function detectSeries(idea, selectedSeries) {
+      if (selectedSeries && selectedSeries !== 'AUTO') return selectedSeries;
+      const lower = idea.toLowerCase();
+      if (/what if|gimana kalau|seandainya|bagaimana jika|kalau tiba-tiba/.test(lower)) return 'WHAT IF?';
+      if (/cara kerja|gimana cara|bagaimana .* bekerja|mekanisme/.test(lower)) return 'CARA KERJA';
+      if (/awal mula|asal usul|sejarah|kenapa disebut|pertama kali/.test(lower)) return 'AWAL MULA';
+      return 'KENAPA?';
+    }
+
+    function cleanTopicTitle(idea) {
+      return idea
+        .replace(/^(what if|kenapa|cara kerja|awal mula)\s*[:\-?]?\s*/i, '')
+        .replace(/[?!.]+$/, '')
+        .trim();
+    }
+
+    function capitalizeFirst(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function buildInstantProject({ idea, series, hookType, ratio, pacing, notes }) {
+      const resolvedSeries = detectSeries(idea, series);
+      const rawTopic = cleanTopicTitle(idea) || 'Topik Menarik Ini';
+      const topicLower = rawTopic.charAt(0).toLowerCase() + rawTopic.slice(1);
+      const noteSnippet = notes ? ` (${notes})` : '';
+
+      let hookText = '';
+      if (hookType === 'pernyataan') {
+        if (resolvedSeries === 'WHAT IF?') {
+          hookText = `Jangan bayangin ini sepele—kalau ${topicLower}, hidup kita bisa berubah total dalam hitungan detik.`;
+        } else if (resolvedSeries === 'CARA KERJA') {
+          hookText = `Tiap hari kita pakai ini, tapi hampir nggak ada yang sadar gimana sistem di baliknya bekerja secepat kilat.`;
+        } else if (resolvedSeries === 'AWAL MULA') {
+          hookText = `Fakta unik: hal yang sering kita temui soal ${topicLower} ternyata berawal dari kejadian yang nggak terduga.`;
+        } else {
+          hookText = `Banyak orang salah kaprah soal ${topicLower}, padahal alasannya justru sangat masuk akal.`;
+        }
+      } else {
+        if (resolvedSeries === 'WHAT IF?') {
+          hookText = `Pernah kepikiran nggak, apa yang bakal kejadian kalau ${topicLower}?`;
+        } else if (resolvedSeries === 'CARA KERJA') {
+          hookText = `Kok bisa sih ${topicLower} berjalan semulus itu cuma dalam hitungan detik?`;
+        } else if (resolvedSeries === 'AWAL MULA') {
+          hookText = `Pernah penasaran nggak, dari mana sih asal-usul ${topicLower}?`;
+        } else {
+          hookText = `Kenapa ya ${topicLower} bisa terjadi kayak gitu terus?`;
+        }
+      }
+
+      const bridgeText = 'Jadi gini...';
+
+      const sceneTemplates = {
+        'WHAT IF?': [
+          {
+            role: 'Fakta Dasar / Kondisi Normal',
+            voText: `Sekarang ini, semua berjalan normal karena ada keseimbangan alam yang menahannya tanpa kita sadari.${noteSnippet ? ' Catatan pentingnya: ' + notes + '.' : ''}`,
+            visual: `Cutout objek utama (${rawTopic}) ber-outline putih di tengah grid cream, kondisi stabil.`,
+            animasi: 'Pop-in membal (spring) objek utama + label status "KONDISI NORMAL" muncul dari atas.',
+            teksLayar: 'KONDISI NORMAL',
+            sfx: 'pop + whoosh'
+          },
+          {
+            role: 'Momen Pemicu / Kekacauan',
+            voText: 'Begitu skenario ini kejadian, efek dominonya langsung menyebar ke mana-mana dan bikin sistem yang biasa kita andalkan kaget total.',
+            visual: 'Latar berubah ke Dark Charcoal (#1E1F24) untuk dramatisasi + ikon peringatan kuning bergetar.',
+            animasi: 'Screen shake cepat + stempel silang merah (X) menempel di atas objek.',
+            teksLayar: 'EFEK DOMINO!',
+            sfx: 'vine boom / alarm singkat'
+          },
+          {
+            role: 'Penjelasan Ilmiah Sederhana',
+            voText: 'Soalnya secara fisika dan logika alam, perubahan mendadak sekecil apa pun bakal memicu reaksi berantai yang nggak bisa dihentikan seketika.',
+            visual: 'Kaca pembesar (magnifying glass) menyorot detail partikel/vektor arah gaya berwarna Amber (#FF8F00).',
+            animasi: 'Kaca pembesar zoom-in perlahan + panah arah melesat melintasi layar.',
+            teksLayar: 'REAKSI BERANTAI',
+            sfx: 'ding + swoosh'
+          },
+          {
+            role: 'Dampak & Kesimpulan',
+            voText: 'Untungnya skenario ekstrem ini cuma pengandaian, tapi dari sini kita jadi paham betapa rapuhnya keseimbangan yang selama ini kita anggap biasa.',
+            visual: 'Objek kembali utuh di latar Warm Cream dengan ikon centang hijau.',
+            animasi: 'Swipe transisi bersih + fade-out teks penutup.',
+            teksLayar: 'PAHAM SEKARANG?',
+            sfx: 'ding penutup'
+          }
+        ],
+        'KENAPA?': [
+          {
+            role: 'Patahkan Mitos / Dugaan Umum',
+            voText: 'Banyak yang ngira ini terjadi cuma karena kebetulan atau kebiasaan aneh aja, padahal bukan itu penyebab utamanya.',
+            visual: 'Cutout ilustrasi dugaan umum di tengah layar.',
+            animasi: 'Stempel merah bertuliskan "MITOS" jatuh menghantam objek dengan efek bounce.',
+            teksLayar: 'BUKAN KEBETULAN',
+            sfx: 'record scratch / thud'
+          },
+          {
+            role: 'Penjelasan Inti (Mekanisme)',
+            voText: `Alasan sebenarnya ada di cara kerja alami di baliknya—ada faktor pemicu khusus yang bikin hasilnya selalu konsisten seperti itu.${noteSnippet ? ' Apalagi soal ' + notes + '.' : ''}`,
+            visual: 'Kaca pembesar ala @ginibree membedah bagian dalam objek utama dengan sorotan kuning (#FFC107).',
+            animasi: 'Zoom-in kaca pembesar + kursor kartun menunjuk titik fokus utama.',
+            teksLayar: 'FAKTOR UTAMA',
+            sfx: 'pop + click'
+          },
+          {
+            role: 'Bukti / Analogi Sehari-hari',
+            voText: 'Coba bayangin kayak sistem otomatis yang udah terprogram dari sananya: begitu pemicunya muncul, responsnya langsung jalan tanpa mikir dua kali.',
+            visual: 'Perbandingan 2 cutout berdampingan dengan angka poin "1" dan "2" bergaya potongan kertas.',
+            animasi: 'Slide-in berurutan dari kiri dan kanan secara snappy.',
+            teksLayar: 'OTOMATIS JALAN',
+            sfx: 'whoosh + ding'
+          },
+          {
+            role: 'Penutup Singkat',
+            voText: 'Makanya jangan heran lagi kalau ketemu hal ini lagi—sekarang kamu udah tahu rahasia di baliknya.',
+            visual: 'Maskot bohlam Jadi Gini mengacungkan jempol/centang hijau di sudut kanan.',
+            animasi: 'Pop-in ceria + transisi swipe keluar.',
+            teksLayar: 'SEKARANG TAHU!',
+            sfx: 'ding ceria'
+          }
+        ],
+        'CARA KERJA': [
+          {
+            role: 'Langkah 1: Input / Pemicu Awal',
+            voText: 'Semuanya dimulai saat kamu melakukan aksi pertama—di momen itu, sistem langsung menangkap sinyal dan membaca data dasarnya.',
+            visual: 'Cutout perangkat/objek utama di tengah + kursor tangan kartun menekan tombol kuning.',
+            animasi: 'Kursor masuk dari kanan, klik tombol, muncul ripple kuning (#FFC107).',
+            teksLayar: 'LANGKAH 1: INPUT',
+            sfx: 'click + pop'
+          },
+          {
+            role: 'Langkah 2: Proses di Balik Layar',
+            voText: `Setelah itu, data tadi dikirim lewat jalur khusus dan diterjemahkan supaya bagian lain bisa langsung ngerti perintahnya.${noteSnippet ? ' Di sini peran ' + notes + ' bekerja.' : ''}`,
+            visual: 'Diagram alur cutout sederhana dengan garis putus-putus bergerak dan ikon roda gigi.',
+            animasi: 'Kaca pembesar mengikuti aliran paket data dari kiri ke kanan.',
+            teksLayar: 'PROSES CEPAT',
+            sfx: 'whoosh + tech beep'
+          },
+          {
+            role: 'Langkah 3: Verifikasi & Keamanan',
+            voText: 'Sebelum hasil akhirnya keluar, ada pengecekan super cepat untuk memastikan semuanya cocok dan nggak ada yang nyasar.',
+            visual: 'Latar kontras Dark Charcoal (#1E1F24) dengan ikon perisai & centang hijau menyala.',
+            animasi: 'Pop-in perisai + kilatan garis kuning di sekelilingnya.',
+            teksLayar: 'CEK KEAMANAN',
+            sfx: 'ding'
+          },
+          {
+            role: 'Hasil Akhir',
+            voText: 'Begitu lolos, hasilnya langsung muncul di depan matamu dalam sekejap—simpel banget dari luar, tapi rapi banget di dalam.',
+            visual: 'Layar kembali ke Warm Cream, objek utama bersinar dengan badge "BERHASIL".',
+            animasi: 'Bounce halus + konfeti minimal warna amber.',
+            teksLayar: 'SELESAI KILAT!',
+            sfx: 'success chime'
+          }
+        ],
+        'AWAL MULA': [
+          {
+            role: 'Lompat ke Masa Lalu',
+            voText: 'Untuk tahu jawabannya, kita harus mundur jauh ke masa lalu—waktu itu kondisinya beda banget sama sekarang.',
+            visual: 'Cutout foto/ilustrasi bergaya kertas tua + label tahun/era besar di bagian atas.',
+            animasi: 'Efek rewind cepat + latar bergeser dengan transisi swipe.',
+            teksLayar: 'MUNDUR KE LALU',
+            sfx: 'rewind whoosh'
+          },
+          {
+            role: 'Kejadian Pemicu Sejarah',
+            voText: `Awalnya ini cuma muncul dari kebiasaan lokal atau tren kecil yang nggak sengaja jadi populer di kalangan masyarakat waktu itu.${noteSnippet ? ' Termasuk kisah tentang ' + notes + '.' : ''}`,
+            visual: 'Koran/dokumen cutout dengan kursor kartun menggarisbawahi kata kunci berwarna Amber (#FF8F00).',
+            animasi: 'Highlight marker kuning menyapu teks dari kiri ke kanan.',
+            teksLayar: 'TREN TAK TERDUGA',
+            sfx: 'pop + marker swipe'
+          },
+          {
+            role: 'Penyebaran ke Seluruh Dunia',
+            voText: 'Karena gampang diingat dan praktis dipakai, kebiasaan ini menyebar cepat lewat perdagangan, media, sampai akhirnya dipakai secara global.',
+            visual: 'Cutout bola dunia minimalis dengan panah melengkung menghubungkan beberapa titik.',
+            animasi: 'Garis panah tumbuh (trim path) + ikon lokasi bermunculan (pop-in).',
+            teksLayar: 'MENYEBAR LUAS',
+            sfx: 'whoosh + ding'
+          },
+          {
+            role: 'Relevansi Sekarang',
+            voText: 'Sampai hari ini kita masih memakainya terus, padahal sebagian besar orang nggak pernah tahu cerita unik di balik lahirnya.',
+            visual: 'Transisi dari objek jadul ke objek modern di tengah layar.',
+            animasi: 'Morph/cross-swipe cepat + logo Jadi Gini kecil di bawah.',
+            teksLayar: 'TERUS DIPAKAI',
+            sfx: 'ding penutup'
+          }
+        ]
+      };
+
+      let bodyTemplates = sceneTemplates[resolvedSeries] || sceneTemplates['KENAPA?'];
+      if (pacing === 'kilat') {
+        bodyTemplates = [bodyTemplates[0], bodyTemplates[1], bodyTemplates[3]];
+      } else if (pacing === 'deep') {
+        bodyTemplates = [
+          ...bodyTemplates.slice(0, 2),
+          {
+            role: 'Detail Tambahan / Fakta Pendukung',
+            voText: 'Yang bikin makin menarik, ada detail kecil yang sering terlewat: proses ini sebenarnya melibatkan pola berulang yang bisa kita amati langsung.',
+            visual: 'Tangan mengacungkan jari angka (1, 2, 3) + label poin cutout.',
+            animasi: 'Pop-in berurutan tiap poin dengan jeda 0,3 detik.',
+            teksLayar: 'FAKTA TAMBAHAN',
+            sfx: 'pop x3'
+          },
+          ...bodyTemplates.slice(2)
+        ];
+      }
+
+      const scenes = [
+        {
+          id: 1,
+          label: 'HOOK',
+          voText: sanitizeNoNah(hookText),
+          voTagPrefix: hookType === 'pernyataan' ? '<gasp> ' : '',
+          visual: `Cutout utama "${rawTopic}" di tengah layar + ekspresi reaksi singkat (0,5 detik) di sudut.`,
+          animasi: 'Zoom-in cepat (snappy bounce) + garis fokus kuning (#FFC107) di belakang objek.',
+          teksLayar: hookType === 'pernyataan' ? 'FAKTA MENGEJUTKAN!' : 'PERNAH KEPIKIRAN?',
+          sfx: 'pop + vine boom ringan'
+        },
+        {
+          id: 2,
+          label: 'BRIDGE',
+          voText: sanitizeNoNah(bridgeText),
+          voTagPrefix: '<pause> ',
+          visual: 'Maskot ikon Jadi Gini (bohlam kuning + tanda tanya cream di dalam speech bubble) muncul dari sisi kiri.',
+          animasi: 'Slide-in membal (spring) + background grid Warm Cream (#F3DFC1) menyala cerah.',
+          teksLayar: 'JADI GINI...',
+          sfx: 'whoosh + ding khas Jadi Gini'
+        },
+        ...bodyTemplates.map((tpl, idx) => ({
+          id: idx + 3,
+          label: `ISI ${idx + 1} — ${tpl.role}`,
+          voText: sanitizeNoNah(tpl.voText),
+          voTagPrefix: idx === bodyTemplates.length - 1 ? '<chuckle> ' : '<pause> ',
+          visual: tpl.visual,
+          animasi: tpl.animasi,
+          teksLayar: tpl.teksLayar,
+          sfx: tpl.sfx
+        }))
+      ];
+
+      return {
+        title: `${resolvedSeries} ${capitalizeFirst(rawTopic)}`,
+        series: resolvedSeries,
+        ratio,
+        hookType,
+        scenes,
+        assetsVisual: [
+          `Cutout utama: ${rawTopic} (foto realistis / vektor 2D dengan outline putih #FFFDF7 tipis)`,
+          'Maskot signature: Ikon bohlam kuning + tanda tanya cream dalam speech bubble (Jadi Gini)',
+          'Elemen interaktif: Kaca pembesar, kursor tangan kartun, panah merah/amber, stempel MITOS/X & centang hijau',
+          'Reaksi komedi singkat (0,5 detik) khusus untuk punchline hook'
+        ],
+        assetsSfx: [
+          'BGM: Quirky / light upbeat instrumental (volume 10-15%)',
+          'Hook: Pop + vine boom ringan / record scratch',
+          'Bridge "Jadi gini...": Whoosh + ding cerah',
+          'Transisi & interaksi: Pop, click kursor, whoosh, dan ding penutup'
+        ],
+        accuracyNote: 'Mode Instan menyusun kerangka naskah dan arahan visual. Pastikan angka/fakta spesifik pada topik dicek ulang sebelum rekaman VO (atau aktifkan Gemini AI Live di Pengaturan).'
+      };
+    }
+
+    // =========================================================
+    // 4. OPTIONAL LIVE GEMINI API GENERATION
+    // =========================================================
+    async function generateWithGemini({ idea, series, hookType, ratio, pacing, notes }) {
+      const targetSeries = series === 'AUTO' ? 'pilih yang paling cocok dari WHAT IF?, KENAPA?, CARA KERJA, atau AWAL MULA' : series;
+      const hookInstruction = hookType === 'pernyataan'
+        ? 'Hook HARUS berupa PERNYATAAN yang memancing rasa ingin tahu.'
+        : 'Hook HARUS berupa PERTANYAAN yang memancing rasa ingin tahu.';
+      const sceneCountHint = pacing === 'kilat' ? '3 scene isi' : pacing === 'deep' ? '5-6 scene isi' : '4 scene isi';
+
+      const prompt = `Kamu adalah asisten produksi kanal YouTube "Jadi Gini" (@jadi-gini-creator).
+Buat naskah dan storyboard video motion graphic cutout ala @ginibree dan @nahhjadi dari ide berikut:
+- Ide: ${idea}
+- Seri: ${targetSeries}
+- Rasio: ${ratio}
+- Jumlah isi: ${sceneCountHint}
+- Catatan tambahan: ${notes || 'Tidak ada'}
+
+ATURAN WAJIB (TIDAK BOLEH DILANGGAR):
+1. Scene 1 adalah HOOK. ${hookInstruction}
+2. Scene 2 adalah BRIDGE yang HANYA berisi kalimat "Jadi gini..." — DILARANG KERAS memakai kata "nah" atau "nahh" di mana pun dalam naskah karena itu ciri khas channel lain!
+3. Scene 3 dan seterusnya adalah ISI dengan bahasa Indonesia santai, ngobrol, padat, dan faktual.
+4. Gaya visual: Warm Cream (#F3DFC1), grid (#DFD0B6), Dark Charcoal (#1E1F24), Amber/Yellow (#FFC107/#FF8F00), Crisp White (#FFFDF7).
+5. Balas HANYA dengan JSON valid tanpa markdown fence, dengan struktur persis:
+{
+  "title": "Judul video singkat",
+  "series": "WHAT IF? | KENAPA? | CARA KERJA | AWAL MULA",
+  "scenes": [
+    {
+      "label": "HOOK | BRIDGE | ISI 1 | ...",
+      "voText": "Teks voiceover scene ini",
+      "voTagPrefix": "<gasp> atau <pause> atau <chuckle> atau kosong",
+      "visual": "Deskripsi cutout utama",
+      "animasi": "Gerakan animasi & elemen interaktif (kaca pembesar/kursor/stempel)",
+      "teksLayar": "2-4 KATA KAPITAL",
+      "sfx": "Nama SFX"
+    }
+  ],
+  "assetsVisual": ["aset 1", "aset 2"],
+  "assetsSfx": ["sfx 1", "sfx 2"],
+  "accuracyNote": "Catatan verifikasi fakta singkat"
+}`;
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('Respon kosong dari Gemini');
+      const parsed = JSON.parse(rawText);
+      if (!Array.isArray(parsed.scenes) || parsed.scenes.length < 3) {
+        throw new Error('Format scene tidak valid');
+      }
+
+      parsed.scenes = parsed.scenes.map((sc, idx) => {
+        let vo = sanitizeNoNah(sc.voText || '');
+        if (idx === 1) vo = 'Jadi gini...';
+        return {
+          id: idx + 1,
+          label: sc.label || (idx === 0 ? 'HOOK' : idx === 1 ? 'BRIDGE' : `ISI ${idx - 1}`),
+          voText: vo,
+          voTagPrefix: sc.voTagPrefix || '',
+          visual: sc.visual || 'Cutout objek utama di tengah layar',
+          animasi: sc.animasi || 'Pop-in membal',
+          teksLayar: sc.teksLayar || 'JADI GINI',
+          sfx: sc.sfx || 'pop'
+        };
+      });
+
+      return {
+        title: parsed.title || cleanTopicTitle(idea),
+        series: parsed.series || detectSeries(idea, series),
+        ratio,
+        hookType,
+        scenes: parsed.scenes,
+        assetsVisual: parsed.assetsVisual || [],
+        assetsSfx: parsed.assetsSfx || [],
+        accuracyNote: parsed.accuracyNote || 'Dihasilkan oleh Gemini AI Live.'
+      };
+    }
+
+    // =========================================================
+    // 5. FORMATTERS
+    // =========================================================
+    function buildPlainScript(project) {
+      return project.scenes
+        .map((s, i) => `[SCENE ${i + 1} - ${s.label}]\n${s.voText}`)
+        .join('\n\n');
+    }
+
+    function buildTaggedVo(project) {
+      return project.scenes
+        .map(s => `${s.voTagPrefix || ''}${s.voText}`.trim())
+        .join('\n');
+    }
+
+    function buildClaudeReferenceTxt(project) {
+      const resolution = project.ratio === '16:9' ? '16:9 (1920x1080 horizontal)' : '9:16 (1080x1920 vertikal)';
+      const scriptBlock = project.scenes
+        .map((s, i) => `[SCENE ${i + 1}] (${s.label})\n${s.voText}`)
+        .join('\n\n');
+
+      const storyboardBlock = project.scenes
+        .map((s, i) => [
+          `### Scene ${i + 1}: ${s.label}`,
+          `- **VO Trigger:** "${s.voText}"`,
+          `- **Visual Cutout Utama:** ${s.visual}`,
+          `- **Gerakan Animasi & Elemen Interaktif:** ${s.animasi}`,
+          `- **Teks Layar / Callout:** ${s.teksLayar}`,
+          `- **SFX:** ${s.sfx}`
+        ].join('\n'))
+        .join('\n\n');
+
+      const visualList = project.assetsVisual.map(a => `- ${a}`).join('\n');
+      const sfxList = project.assetsSfx.map(a => `- ${a}`).join('\n');
+
+      return `=== INSTRUKSI EKSEKUSI UNTUK CLAUDE ===
+Baca panjang file audio VO yang diunggah user secara otomatis sebagai patokan total durasi video dan timing perpindahan antar-scene (sinkronkan langsung dengan VO Trigger di bawah tanpa memaksakan durasi kaku).
+Render sebagai video motion graphic cutout 2D ala @ginibree dan @nahhjadi menggunakan React/Remotion atau HTML/Canvas dengan rasio ${resolution}.
+PENTING: Jangan tambahkan kata "nah" atau "nahh" sebelum "Jadi gini...". Pertahankan 100% kalimat asli naskah user.
+
+# ${project.title}
+
+## Brief & Spesifikasi Teknis
+- **Kanal:** Jadi Gini
+- **Seri Konten:** ${project.series}
+- **Rasio Layar:** ${resolution}
+- **Sifat Durasi:** Fleksibel mengikuti panjang file audio VO asli
+- **Gaya Visual:** Cutout Collage Minimalis (@ginibree x @nahhjadi)
+
+## Style Guide Jadi Gini
+- **Latar Utama:** Warm Cream / Beige (#F3DFC1 atau #EFE3CE) dengan tekstur grid tipis (#DFD0B6)
+- **Latar Kontras / Highlight:** Dark Charcoal (#1E1F24)
+- **Aksen Utama:** Golden Yellow (#FFC107) & Deep Amber (#FF8F00)
+- **Teks & Outline Cutout:** Crisp White (#FFFDF7) & Dark Charcoal (#1E1F24)
+- **Subtitle Dinamis:** 2-4 kata per muncul di area bawah-tengah (di atas zona aman UI), font sans-serif bulat tebal, tanpa kotak kaku.
+- **Signature Bridge:** Tepat saat narator mengucapkan "Jadi gini...", tampilkan maskot bohlam kuning + tanda tanya cream dalam speech bubble dengan efek pop + SFX whoosh/ding.
+
+## Script VO Utuh
+${scriptBlock}
+
+## Storyboard & Arahan Motion Graphic
+${storyboardBlock}
+
+## Daftar Aset Visual
+${visualList}
+
+## Arahan Audio & SFX
+${sfxList}
+
+## Catatan Akurasi & Saran Ringan
+- ${project.accuracyNote}
+`;
+    }
+
+    // =========================================================
+    // 6. UI RENDERING
+    // =========================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateMetricsAndPreviews() {
+      const p = state.project;
+      if (!p) return;
+
+      const allWords = p.scenes.map(s => s.voText).join(' ').trim().split(/\s+/).filter(Boolean).length;
+      const estSeconds = Math.max(12, Math.round((allWords / 140) * 60));
+
+      document.getElementById('output-title').textContent = p.title;
+      document.getElementById('badge-series').textContent = p.series;
+      document.getElementById('badge-ratio').textContent = p.ratio;
+      document.getElementById('badge-duration').textContent = `~${estSeconds} detik • ${allWords} kata`;
+
+      const guardrailEl = document.getElementById('badge-guardrail');
+      if (hasNahViolation(p)) {
+        guardrailEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-DEFAULT bg-error-container text-on-error-container border border-error/40';
+        guardrailEl.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span><span class="font-label text-label-sm">Terdeteksi kata &ldquo;Nah&rdquo;!</span>';
+      } else {
+        guardrailEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-DEFAULT bg-success-container text-on-success-container border border-success/40';
+        guardrailEl.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield</span><span class="font-label text-label-sm">Bebas &ldquo;Nahh&rdquo;</span>';
+      }
+
+      // VO Block
+      const voWrapper = document.getElementById('vo-block-wrapper');
+      voWrapper.classList.toggle('hidden', !state.includeVoTags);
+      document.getElementById('vo-tagged-preview').textContent = buildTaggedVo(p);
+
+      // Claude TXT Preview
+      document.getElementById('claude-txt-preview').textContent = buildClaudeReferenceTxt(p);
+
+      // Storyboard Cards
+      const sbContainer = document.getElementById('storyboard-cards');
+      sbContainer.innerHTML = '';
+      p.scenes.forEach((sc, idx) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-md border border-outline/25 bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-0.5 rounded-DEFAULT bg-primary text-accent font-label text-label-sm">SCENE ${idx + 1} &bull; ${escapeHtml(sc.label)}</span>
+            <span class="px-2.5 py-0.5 rounded-DEFAULT bg-surface-container border border-outline/20 font-label text-label-sm text-on-surface">SFX: ${escapeHtml(sc.sfx)}</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface bg-surface-container p-2.5 rounded-DEFAULT border border-outline/15">
+            <strong>VO Trigger:</strong> &ldquo;${escapeHtml(sc.voText)}&rdquo;
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm items-stretch">
+            <div class="p-2.5 rounded-DEFAULT bg-surface-container-high/50 border border-outline/15 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary">Visual Cutout</span>
+              <span class="font-body text-body-md text-on-surface">${escapeHtml(sc.visual)}</span>
+            </div>
+            <div class="p-2.5 rounded-DEFAULT bg-surface-container-high/50 border border-outline/15 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary">Animasi &amp; Interaksi</span>
+              <span class="font-body text-body-md text-on-surface">${escapeHtml(sc.animasi)}</span>
+            </div>
+            <div class="p-2.5 rounded-DEFAULT bg-surface-container-high/50 border border-outline/15 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-secondary">Teks Layar</span>
+              <span class="font-title text-title-md text-on-surface">${escapeHtml(sc.teksLayar)}</span>
+            </div>
+          </div>
+        `;
+        sbContainer.appendChild(card);
+      });
+
+      // Assets
+      document.getElementById('asset-list-visual').innerHTML = p.assetsVisual.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+      document.getElementById('asset-list-sfx').innerHTML = p.assetsSfx.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    function renderScriptEditor() {
+      const p = state.project;
+      const container = document.getElementById('script-editor-list');
+      container.innerHTML = '';
+
+      p.scenes.forEach((sc, idx) => {
+        const isBridge = idx === 1;
+        const wrap = document.createElement('div');
+        wrap.className = isBridge
+          ? 'rounded-md border-2 border-accent bg-surface-container-high p-3.5 flex flex-col gap-gutter-xs'
+          : 'rounded-md border border-outline/25 bg-surface-container-low p-3.5 flex flex-col gap-gutter-xs';
+        wrap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider flex items-center gap-gutter-xs text-on-surface">
+              <span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">SCENE ${idx + 1}</span>
+              ${escapeHtml(sc.label)}
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant">${escapeHtml(sc.teksLayar)}</span>
+          </div>
+          <textarea
+            data-scene-index="${idx}"
+            rows="${isBridge ? 1 : 2}"
+            class="scene-vo-input w-full rounded-DEFAULT border border-outline/25 bg-surface-container-low px-3 py-2 font-body text-body-lg text-on-surface focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
+          >${escapeHtml(sc.voText)}</textarea>
+        `;
+        container.appendChild(wrap);
+      });
+
+      container.querySelectorAll('.scene-vo-input').forEach(ta => {
+        ta.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.sceneIndex);
+          state.project.scenes[i].voText = e.target.value;
+          updateMetricsAndPreviews();
+        });
+      });
+
+      updateMetricsAndPreviews();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = '';
+      PALETTE.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rounded-md border border-outline p-3 text-left hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer';
+        btn.style.backgroundColor = c.hex;
+        btn.style.color = c.darkText ? '#1E1F24' : '#FFFDF7';
+        btn.innerHTML = `
+          <div class="font-title text-title-md">${escapeHtml(c.name)}</div>
+          <div class="font-mono text-mono-md opacity-85 mt-0.5">${c.hex}</div>
+        `;
+        btn.addEventListener('click', () => copyText(c.hex, `Kode warna ${c.hex} disalin!`));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      document.getElementById('history-count').textContent = state.history.length;
+      if (state.history.length === 0) {
+        list.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Belum ada riwayat tambahan.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      state.history.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3 py-2 rounded-DEFAULT border border-outline/20 bg-surface-container hover:bg-surface-container-high hover:border-outline flex items-center justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change';
+        btn.innerHTML = `
+          <span class="font-label text-label-lg text-on-surface">${escapeHtml(item.title)}</span>
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-primary text-accent shrink-0">${escapeHtml(item.series)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.project = JSON.parse(JSON.stringify(state.history[idx]));
+          renderScriptEditor();
+          showToast('Memuat proyek dari riwayat');
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function updateModeBadge() {
+      const dot = document.getElementById('mode-dot');
+      const label = document.getElementById('mode-label');
+      if (state.apiKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-secondary';
+        label.textContent = 'Gemini AI Live';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-success';
+        label.textContent = 'Mode Instan';
+      }
+    }
+
+    // =========================================================
+    // 7. EVENT LISTENERS & INIT
+    // =========================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('tabindex', '-1');
+          b.className = 'tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-transparent text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer';
+          const icon = b.querySelector('.material-symbols-outlined');
+          if (icon) icon.classList.remove('text-accent');
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
+        btn.className = 'tab-btn inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer';
+        const activeIcon = btn.querySelector('.material-symbols-outlined');
+        if (activeIcon) activeIcon.classList.add('text-accent');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const p = PRESETS[chip.dataset.preset];
+        if (!p) return;
+        document.getElementById('input-idea').value = p.idea;
+        document.getElementById('input-series').value = p.series;
+        document.getElementById('input-hook-type').value = p.hookType;
+        document.getElementById('input-notes').value = p.notes;
+        document.getElementById('idea-form').dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+    });
+
+    document.getElementById('toggle-vo-tags').addEventListener('change', (e) => {
+      state.includeVoTags = e.target.checked;
+      updateMetricsAndPreviews();
+    });
+
+    document.getElementById('idea-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idea = document.getElementById('input-idea').value.trim();
+      if (!idea) {
+        showToast('Masukkan ide video terlebih dahulu!');
+        return;
+      }
+
+      const params = {
+        idea,
+        series: document.getElementById('input-series').value,
+        hookType: document.getElementById('input-hook-type').value,
+        ratio: document.getElementById('input-ratio').value,
+        pacing: document.getElementById('input-pacing').value,
+        notes: document.getElementById('input-notes').value.trim()
+      };
+
+      const btn = document.getElementById('btn-generate');
+      const btnText = document.getElementById('btn-generate-text');
+      btn.disabled = true;
+      btnText.textContent = state.apiKey ? 'Menghubungi Gemini AI...' : 'Menyusun Naskah & Storyboard...';
+
+      try {
+        let result;
+        if (state.apiKey) {
+          try {
+            result = await generateWithGemini(params);
+          } catch (apiErr) {
+            showToast(`Gemini AI gagal (${apiErr.message}), beralih ke Mode Instan`);
+            result = buildInstantProject(params);
+          }
+        } else {
+          result = buildInstantProject(params);
+        }
+
+        state.project = result;
+        state.history.unshift(JSON.parse(JSON.stringify(result)));
+        if (state.history.length > 12) state.history.pop();
+
+        renderScriptEditor();
+        renderHistory();
+        showToast('Naskah & Referensi Video siap!');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Generate Naskah & Referensi Video';
+      }
+    });
+
+    document.getElementById('btn-copy-plain').addEventListener('click', () => {
+      if (state.project) copyText(buildPlainScript(state.project), 'Naskah disalin!');
+    });
+    document.getElementById('btn-copy-vo').addEventListener('click', () => {
+      if (state.project) copyText(buildTaggedVo(state.project), 'Teks VO AI Studio disalin!');
+    });
+    document.getElementById('btn-copy-storyboard').addEventListener('click', () => {
+      if (!state.project) return;
+      const txt = state.project.scenes.map((s, i) =>
+        `Scene ${i + 1} (${s.label})\n- VO: ${s.voText}\n- Visual: ${s.visual}\n- Animasi: ${s.animasi}\n- Teks Layar: ${s.teksLayar}\n- SFX: ${s.sfx}`
+      ).join('\n\n');
+      copyText(txt, 'Storyboard disalin!');
+    });
+    document.getElementById('btn-copy-claude').addEventListener('click', () => {
+      if (state.project) copyText(buildClaudeReferenceTxt(state.project), 'Isi referensi video.txt disalin!');
+    });
+    document.getElementById('btn-download-txt').addEventListener('click', () => {
+      if (!state.project) return;
+      const content = buildClaudeReferenceTxt(state.project);
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'referensi video.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Mengunduh referensi video.txt...');
+    });
+
+    const modal = document.getElementById('settings-modal');
+    document.getElementById('btn-mode-badge').addEventListener('click', () => {
+      document.getElementById('input-api-key').value = state.apiKey;
+      document.getElementById('input-model').value = state.model;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('btn-save-key').addEventListener('click', () => {
+      state.apiKey = document.getElementById('input-api-key').value.trim();
+      state.model = document.getElementById('input-model').value;
+      try {
+        localStorage.setItem('jg_gemini_key', state.apiKey);
+        localStorage.setItem('jg_gemini_model', state.model);
+      } catch (e) {}
+      updateModeBadge();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast(state.apiKey ? 'Gemini AI Live aktif!' : 'Mode Instan aktif');
+    });
+    document.getElementById('btn-clear-key').addEventListener('click', () => {
+      state.apiKey = '';
+      document.getElementById('input-api-key').value = '';
+      try { localStorage.removeItem('jg_gemini_key'); } catch (e) {}
+      updateModeBadge();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast('Kembali ke Mode Instan');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateModeBadge();
+      renderPalette();
+      document.getElementById('input-idea').value = 'Kenapa langit warnanya biru padahal cahaya matahari putih?';
+      document.getElementById('input-series').value = 'KENAPA?';
+      document.getElementById('input-hook-type').value = 'pertanyaan';
+      document.getElementById('input-notes').value = 'Rayleigh scattering di atmosfer';
+      state.project = buildInstantProject({
+        idea: document.getElementById('input-idea').value,
+        series: 'KENAPA?',
+        hookType: 'pertanyaan',
+        ratio: '9:16',
+        pacing: 'shorts',
+        notes: 'Rayleigh scattering di atmosfer'
+      });
+      renderScriptEditor();
+      renderHistory();
+    });
+  </script>
+
+
+</body></html>
