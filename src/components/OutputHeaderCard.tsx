@@ -98,19 +98,19 @@ export function OutputHeaderCard({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm w-full sm:w-auto">
         <a
           href={claudeUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => onCopyAndOpenClaude(masterPrompt)}
-          className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary cursor-pointer max-w-full"
         >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
             content_copy
           </span>
           <span className="font-label text-label-lg">Copy &amp; Buka Claude</span>
-          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
             open_in_new
           </span>
         </a>
@@ -120,13 +120,13 @@ export function OutputHeaderCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => onCopyVoAndOpenTts(voForTts)}
-          className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2.5 rounded-md bg-surface-container text-on-surface border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2.5 rounded-md bg-surface-container text-on-surface border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer max-w-full"
         >
-          <span className="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">
+          <span className="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">
             record_voice_over
           </span>
           <span className="font-label text-label-lg">Copy VO &amp; Buka TTS</span>
-          <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
             open_in_new
           </span>
         </a>
@@ -134,9 +134,9 @@ export function OutputHeaderCard({
         <button
           type="button"
           onClick={onDownloadTxt}
-          className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-primary text-on-primary border-2 border-outline shadow-[3px_3px_0px_#FFC107] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-primary text-on-primary border-2 border-outline shadow-[3px_3px_0px_#FFC107] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer max-w-full"
         >
-          <span className="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">
+          <span className="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">
             download
           </span>
           <span className="font-label text-label-lg">Unduh .txt</span>

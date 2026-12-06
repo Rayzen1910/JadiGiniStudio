@@ -97,13 +97,13 @@ export function OutputTabs({
                 Edit teks di bawah jika ingin menyesuaikan gaya bicaramu — storyboard &amp; file referensi otomatis
                 tersinkron.
               </p>
-              <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => onCopy(plainScript, 'Naskah disalin!')}
-                  className="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer max-w-full"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
                     content_copy
                   </span>
                   <span className="font-label text-label-lg">Copy Naskah</span>
@@ -113,13 +113,13 @@ export function OutputTabs({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => onCopyVoAndOpenTts(includeVoTags ? taggedVo : plainScript)}
-                  className="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
                     record_voice_over
                   </span>
                   <span className="font-label text-label-lg">Copy VO &amp; Buka AI Studio TTS</span>
-                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
                     open_in_new
                   </span>
                 </a>
@@ -174,13 +174,13 @@ export function OutputTabs({
                       Siap Tempel ke Speech Playground (Friendly)
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-gutter-xs w-full sm:w-auto">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-xs w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => onCopy(taggedVo, 'Teks VO AI Studio disalin!')}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/25 hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-surface-container-low text-on-surface border border-outline/25 hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer max-w-full"
                     >
-                      <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
                         content_copy
                       </span>
                       <span className="font-label text-label-sm">Copy VO</span>
@@ -190,13 +190,13 @@ export function OutputTabs({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => onCopyVoAndOpenTts(taggedVo)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-accent text-on-accent border border-outline hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-accent text-on-accent border border-outline hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
                     >
-                      <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
                         record_voice_over
                       </span>
                       <span className="font-label text-label-sm">Copy &amp; Buka Speech Playground</span>
-                      <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">
                         open_in_new
                       </span>
                     </a>
@@ -287,13 +287,13 @@ export function OutputTabs({
                   Claude.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => onCopy(claudeTxt, 'Semua prompt disalin ke clipboard!')}
-                  className="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/25 hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer max-w-full"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
                     content_copy
                   </span>
                   <span className="font-label text-label-lg">Copy Saja</span>
@@ -303,13 +303,13 @@ export function OutputTabs({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => onCopyAndOpenClaude(claudeTxt)}
-                  className="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[2px_2px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
                     content_copy
                   </span>
                   <span className="font-label text-label-lg">Copy &amp; Buka Claude</span>
-                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
                     open_in_new
                   </span>
                 </a>

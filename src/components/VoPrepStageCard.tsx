@@ -91,7 +91,7 @@ export function VoPrepStageCard({
         <button
           type="button"
           onClick={onProceedToFullPrompt}
-          className="inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/40 hover:border-outline font-label text-label-lg cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/40 hover:border-outline font-label text-label-lg cursor-pointer w-full sm:w-auto max-w-full"
         >
           <span>{voAudio ? 'Lanjut ke Prompt Lengkap' : 'Lewati ke Prompt Lengkap'}</span>
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -118,13 +118,13 @@ export function VoPrepStageCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm w-full sm:w-auto">
             <button
               type="button"
               onClick={() => onCopy(voForTts, 'Teks VO disalin ke clipboard!')}
-              className="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/30 hover:border-outline font-label text-label-lg cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-container text-on-surface border border-outline/30 hover:border-outline font-label text-label-lg cursor-pointer max-w-full"
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
                 content_copy
               </span>
               <span>Copy VO</span>
@@ -134,7 +134,7 @@ export function VoPrepStageCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onCopyVoAndOpenTts(voForTts)}
-              className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
+              className="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
             >
               <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
                 record_voice_over
