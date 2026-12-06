@@ -110,10 +110,10 @@ export async function handleTrendingIdeas(req: ApiRequest, res: ApiResponse) {
     : [];
 
   const anglePool = [
-    'fenomena internet/sosial media yang lagi ramai dibahas di Indonesia',
-    'tren teknologi, AI, atau gadget unik yang sedang viral',
-    'fakta sains, luar angkasa, atau fenomena alam yang lagi ramai jadi perbincangan',
-    'misteri sejarah, ekonomi sehari-hari, atau budaya pop yang baru-baru ini viral',
+    'skenario ekstrem WHAT IF dari berita sains, luar angkasa, biologi, atau AI terbaru (gaya: Apa yang terjadi jika...)',
+    'pertanyaan KENAPA & misteri alam/sains sehari-hari yang dekat dengan kehidupan atau Indonesia',
+    'fakta plot-twist, mitos populer, atau hal yang terdengar mustahil dari sejarah, olahraga, museum, atau teknologi',
+    'fenomena ekonomi, uang, hukum, atau teknologi yang sedang ramai di Indonesia dan cocok dibedah ringan',
   ];
   const randomAngle = anglePool[Math.floor(Math.random() * anglePool.length)];
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -124,12 +124,18 @@ export async function handleTrendingIdeas(req: ApiRequest, res: ApiResponse) {
       : '';
 
   const prompt = `Tanggal hari ini: ${todayStr}.
-Gunakan Google Search untuk mencari topik, fenomena, berita unik, atau pembahasan video yang SEDANG VIRAL atau ramai dibicarakan di YouTube Shorts, TikTok, Reels, atau internet (Indonesia & global) saat ini, khususnya di sekitar sudut pandang: ${randomAngle} dan topik viral lintas kategori lainnya.${excludeSection}
+Gunakan Google Search untuk mencari topik, fenomena, berita unik, atau pembahasan yang SEDANG VIRAL atau ramai dibicarakan di YouTube Shorts, TikTok, Reels, atau internet (Indonesia & global) saat ini, lalu kurasi khusus untuk gaya kanal YouTube "@JadiGinii12" (edukasi animasi cutout 2D santai dengan hook penasaran seperti "Apa yang terjadi jika...", "Kenapa...", "Tau nggak sih...", dan "Ternyata...").
 
-Buat TEPAT 3 rekomendasi topik video untuk kreator edukasi/edutainment "Jadi Gini" yang masing-masing BERBEDA tema dan BERBEDA format durasinya (jangan seragam!):
-- Rekomendasi 1: format kilat / cepat (mis. 30 atau 45 detik, 9:16, cocok untuk tren viral/mitos cepat).
-- Rekomendasi 2: format standar Shorts/Reels (mis. 45 atau 60 detik, 9:16, penjelasan fenomena/cara kerja yang lagi ramai).
-- Rekomendasi 3: format penjelasan lebih dalam / cerita viral (mis. 90 atau 120 detik, boleh 16:9 atau 9:16 sesuai gaya video viralnya).
+Fokus sudut pandang utama kali ini: ${randomAngle}, sambil tetap memadukan pilar terkuat kanal:
+1. Skenario ekstrem (WHAT IF?) di sains, luar angkasa, biologi, AI, atau ekonomi.
+2. Fenomena alam & sains dekat sehari-hari (KENAPA?) termasuk konteks lokal Indonesia.
+3. Fakta plot-twist / terdengar mustahil (counter-intuitive) dari hal populer.
+4. Isu uang, hukum, atau teknologi di Indonesia yang lagi ramai dibahas (hindari gosip selebriti/drama receh yang tidak ada unsur edukasinya).${excludeSection}
+
+Buat TEPAT 3 rekomendasi topik video untuk kreator edukasi/edutainment "Jadi Gini" (@JadiGinii12) yang masing-masing BERBEDA tema dan BERBEDA format durasinya (jangan seragam!):
+- Rekomendasi 1: format kilat / cepat (mis. 30 atau 45 detik, 9:16, cocok untuk fakta plot-twist atau mitos cepat).
+- Rekomendasi 2: format standar Shorts/Reels (mis. 45 atau 60 detik, 9:16, cocok untuk pertanyaan KENAPA? atau WHAT IF? yang lagi ramai).
+- Rekomendasi 3: format penjelasan lebih dalam / cerita viral (mis. 90 atau 120 detik, boleh 9:16 atau 16:9 sesuai gaya video viralnya).
 
 Balas HANYA dalam format JSON valid (tanpa teks tambahan di luar JSON) dengan struktur:
 {
