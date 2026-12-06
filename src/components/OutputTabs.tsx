@@ -1,4 +1,5 @@
 import type { StudioProject, StudioTab, UploadedSkillBundle, UploadedVoAudio } from '../types/studio';
+import { AutoResizeTextarea } from './AutoResizeTextarea';
 import {
   GOOGLE_AI_STUDIO_TTS_URL,
   PALETTE,
@@ -151,7 +152,7 @@ export function OutputTabs({
                         <span className="font-label text-label-sm text-on-surface-variant">{sc.teksLayar}</span>
                       </div>
                     </div>
-                    <textarea
+                    <AutoResizeTextarea
                       rows={isBridge ? 1 : 2}
                       value={sc.voText}
                       onChange={(e) => onSceneVoChange(idx, e.target.value)}

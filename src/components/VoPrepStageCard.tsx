@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import type { StudioProject, UploadedVoAudio } from '../types/studio';
+import { AutoResizeTextarea } from './AutoResizeTextarea';
 import { formatAudioFileSize, parseVoAudioFile } from '../utils/audioVoParser';
 import {
   GOOGLE_AI_STUDIO_TTS_URL,
@@ -181,7 +182,7 @@ export function VoPrepStageCard({
                     ~{computeSceneSeconds(sc.voText)} dtk
                   </span>
                 </div>
-                <textarea
+                <AutoResizeTextarea
                   rows={idx === 1 ? 1 : 2}
                   value={sc.voText}
                   onChange={(e) => onSceneVoChange(idx, e.target.value)}
