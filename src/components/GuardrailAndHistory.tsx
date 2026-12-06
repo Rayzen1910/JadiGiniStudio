@@ -7,24 +7,7 @@ interface GuardrailAndHistoryProps {
 
 export function GuardrailAndHistory({ history, onSelectHistory }: GuardrailAndHistoryProps) {
   return (
-    <>
-      <article className="rounded-md bg-surface-container-low text-on-surface border border-outline/25 p-gutter-md">
-        <div className="flex items-start gap-3">
-          <span className="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">
-            verified_user
-          </span>
-          <div className="flex flex-col gap-gutter-xs">
-            <h3 className="font-title text-title-md text-on-surface">Aturan Baku Jadi Gini Terkunci</h3>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Hook langsung → Bridge wajib <strong className="text-on-surface">“Jadi gini...”</strong> → Blokir kata{' '}
-              <span className="line-through text-error">“Nahh”</span> → Siap ekspor ke{' '}
-              <span className="font-mono text-mono-sm">referensi video.txt</span>.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <article className="rounded-md bg-surface-container-low text-on-surface border border-outline/25 p-gutter-md">
+    <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md h-full flex flex-col">
         <header className="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
           <div className="flex items-center gap-gutter-xs">
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">
@@ -56,6 +39,5 @@ export function GuardrailAndHistory({ history, onSelectHistory }: GuardrailAndHi
           )}
         </div>
       </article>
-    </>
   );
 }

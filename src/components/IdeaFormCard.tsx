@@ -35,28 +35,25 @@ export function IdeaFormCard({
   const [customMode, setCustomMode] = useState(!isPresetDuration);
 
   return (
-    <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg">
-      <header className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-md">
+    <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md sm:p-5">
+      <header className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
         <div className="flex items-center gap-gutter-sm">
           <span className="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">
             lightbulb
           </span>
           <h2 className="font-headline text-headline-md text-on-surface">1. Ide &amp; Struktur Video</h2>
         </div>
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline/20 shrink-0">
-          Anti-“Nahh” Aktif
-        </span>
       </header>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-gutter-md">
+      <form onSubmit={onSubmit} className="flex flex-col gap-gutter-sm">
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-lg text-on-surface">Isi Topik Anda</span>
           <textarea
-            rows={3}
+            rows={2}
             value={values.idea}
             onChange={(e) => onChange({ idea: e.target.value })}
             placeholder="Isi topik Anda..."
-            className="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-md border border-outline/30 bg-surface-container-low px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-outline focus:outline-none focus:ring-2 focus:ring-accent"
             required
           />
         </label>

@@ -56,7 +56,7 @@ export function SkillZipCard({
   };
 
   return (
-    <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md">
+    <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-md h-full flex flex-col">
       <header className="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
         <div className="flex items-center gap-gutter-sm">
           <span className="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">
@@ -66,7 +66,7 @@ export function SkillZipCard({
         </div>
         {skillBundle && (
           <span className="font-label text-label-sm px-2 py-0.5 rounded-DEFAULT bg-success-container text-on-success-container border border-success/40">
-            Otomatis Ikut ke Claude
+            Tersimpan Permanen
           </span>
         )}
       </header>
@@ -86,7 +86,8 @@ export function SkillZipCard({
             <div className="min-w-0 flex flex-col gap-0.5">
               <div className="font-title text-title-md text-on-surface truncate">{skillBundle.fileName}</div>
               <div className="font-body text-body-md text-on-surface-variant tabular-nums">
-                {skillBundle.files.length} file teks • {skillBundle.totalChars.toLocaleString('id-ID')} karakter
+                {skillBundle.files.length} file teks • {skillBundle.totalChars.toLocaleString('id-ID')} karakter • tidak
+                hilang saat refresh
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-gutter-xs shrink-0">

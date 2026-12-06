@@ -20,6 +20,12 @@ import type {
   UploadedVoAudio,
 } from './types/studio';
 import {
+  clearPersistedSkillBundle,
+  loadPersistedSkillBundle,
+  readSyncSkillBundle,
+  savePersistedSkillBundle,
+} from './utils/skillStorage';
+import {
   INITIAL_FORM_VALUES,
   buildClaudeReferenceTxt,
   buildInstantProject,
@@ -59,21 +65,21 @@ export default function App() {
   const [workflowStage, setWorkflowStage] = useState<StudioWorkflowStage>('vo_prep');
   const [voAudio, setVoAudio] = useState<UploadedVoAudio | null>(null);
   const [history, setHistory] = useState<StudioProject[]>([]);
-  const [skillBundle, setSkillBundle] = useState<UploadedSkillBundle | null>(() => {
-    try {
-      const saved = localStorage.getItem('jg_skill_bundle');
-      if (!saved) return null;
-      const parsed = JSON.parse(saved) as UploadedSkillBundle;
-      if (parsed && typeof parsed.fileName === 'string' && Array.isArray(parsed.files)) {
-        return parsed;
-      }
-      return null;
-    } catch {
-      return null;
-    }
-  });
+  const [skillBundle, setSkillBundle] = useState<UploadedSkillBundle | null>(() => readSyncSkillBundle());
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadPersistedSkillBundle().then((persisted) => {
+      if (!cancelled && persisted) {
+        setSkillBundle(persisted);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -307,23 +313,15 @@ export default function App() {
   const handleSkillLoaded = useCallback(
     (bundle: UploadedSkillBundle) => {
       setSkillBundle(bundle);
-      try {
-        localStorage.setItem('jg_skill_bundle', JSON.stringify(bundle));
-      } catch {
-        // File too large for localStorage quota; keep active in memory for this session
-      }
-      showToast(`Skill "${bundle.fileName}" siap & otomatis ikut ke Claude!`);
+      void savePersistedSkillBundle(bundle);
+      showToast(`Skill "${bundle.fileName}" tersimpan permanen & otomatis ikut ke Claude!`);
     },
     [showToast]
   );
 
   const handleClearSkill = useCallback(() => {
     setSkillBundle(null);
-    try {
-      localStorage.removeItem('jg_skill_bundle');
-    } catch {
-      // Ignore storage errors
-    }
+    void clearPersistedSkillBundle();
     showToast('File skill dihapus.');
   }, [showToast]);
 
@@ -331,7 +329,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <StudioHeader engineMode={engineMode} onOpenSettings={() => setSettingsOpen(true)} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md lg:py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <section className="lg:col-span-5 flex flex-col gap-gutter-md">
           <IdeaFormCard
             values={formValues}
@@ -343,14 +341,18 @@ export default function App() {
             onToggleVoTags={setIncludeVoTags}
             onSubmit={handleSubmit}
           />
-          <SkillZipCard
-            skillBundle={skillBundle}
-            onSkillLoaded={handleSkillLoaded}
-            onClearSkill={handleClearSkill}
-            onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
-            onError={showToast}
-          />
-          <GuardrailAndHistory history={history} onSelectHistory={handleSelectHistory} />
+          {project && (
+            <>
+              <SkillZipCard
+                skillBundle={skillBundle}
+                onSkillLoaded={handleSkillLoaded}
+                onClearSkill={handleClearSkill}
+                onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
+                onError={showToast}
+              />
+              <GuardrailAndHistory history={history} onSelectHistory={handleSelectHistory} />
+            </>
+          )}
         </section>
 
         <section className="lg:col-span-7 flex flex-col gap-gutter-md">
@@ -484,23 +486,36 @@ export default function App() {
               )}
             </>
           ) : (
-            <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-xl min-h-[500px] flex flex-col items-center justify-center text-center gap-gutter-md">
-              <div className="w-14 h-14 rounded-md bg-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] flex items-center justify-center">
-                <span className="material-symbols-outlined text-[28px] text-on-accent" aria-hidden="true">
-                  edit_note
-                </span>
+            <div className="flex flex-col gap-gutter-md">
+              <article className="rounded-lg bg-surface-container-low text-on-surface border-2 border-outline shadow-[4px_4px_0px_#1E1F24] p-gutter-lg min-h-[250px] flex flex-col items-center justify-center text-center gap-gutter-md">
+                <div className="w-14 h-14 rounded-md bg-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[28px] text-on-accent" aria-hidden="true">
+                    edit_note
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs max-w-md">
+                  <h2 className="font-headline text-headline-lg text-on-surface">
+                    Siap Buat Naskah &amp; Referensi Video
+                  </h2>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    Isi topik Anda pada kolom di sebelah kiri untuk menyusun naskah hook, bridge{' '}
+                    <strong className="text-on-surface">“Jadi gini...”</strong>, storyboard motion, dan file{' '}
+                    <span className="font-mono text-mono-sm">referensi video.txt</span>.
+                  </p>
+                </div>
+              </article>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+                <SkillZipCard
+                  skillBundle={skillBundle}
+                  onSkillLoaded={handleSkillLoaded}
+                  onClearSkill={handleClearSkill}
+                  onCopySkill={(skillText) => copyText(skillText, 'Isi file skill disalin ke clipboard!')}
+                  onError={showToast}
+                />
+                <GuardrailAndHistory history={history} onSelectHistory={handleSelectHistory} />
               </div>
-              <div className="flex flex-col gap-gutter-xs max-w-md">
-                <h2 className="font-headline text-headline-lg text-on-surface">
-                  Siap Buat Naskah &amp; Referensi Video
-                </h2>
-                <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                  Isi topik Anda pada kolom di sebelah kiri untuk menyusun naskah hook, bridge{' '}
-                  <strong className="text-on-surface">“Jadi gini...”</strong>, storyboard motion, dan file{' '}
-                  <span className="font-mono text-mono-sm">referensi video.txt</span>.
-                </p>
-              </div>
-            </article>
+            </div>
           )}
         </section>
       </main>
