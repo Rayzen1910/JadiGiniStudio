@@ -118,7 +118,7 @@ export function VoPrepStageCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <div className="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
             <button
               type="button"
               onClick={() => onCopy(voForTts, 'Teks VO disalin ke clipboard!')}
@@ -134,13 +134,13 @@ export function VoPrepStageCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onCopyVoAndOpenTts(voForTts)}
-              className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-DEFAULT bg-accent text-on-accent border-2 border-outline shadow-[3px_3px_0px_#1E1F24] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change cursor-pointer max-w-full"
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
                 record_voice_over
               </span>
               <span className="font-label text-label-lg">Copy VO &amp; Buka AI Studio TTS</span>
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">
                 open_in_new
               </span>
             </a>

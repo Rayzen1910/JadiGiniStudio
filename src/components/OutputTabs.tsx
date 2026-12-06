@@ -174,7 +174,7 @@ export function OutputTabs({
                       Siap Tempel ke Speech Playground (Friendly)
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-gutter-xs shrink-0">
+                  <div className="flex flex-wrap items-center gap-gutter-xs w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => onCopy(taggedVo, 'Teks VO AI Studio disalin!')}

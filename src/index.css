@@ -166,3 +166,10 @@
     animation: none;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
